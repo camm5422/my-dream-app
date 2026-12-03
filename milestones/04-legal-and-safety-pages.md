@@ -13,7 +13,7 @@
 
 ## Gate 1: Your review of the mockup
 - [ ] You approve the wording and the disclaimer placement
-- [ ] You confirm base country and privacy laws that apply (e.g. PDPA, APPI, PIPA, GDPR)
+- [x] You confirm base country and privacy laws that apply (e.g. PDPA, APPI, PIPA, GDPR)
 - [x] You confirm no employer-confidential or export-controlled information will be published
 
 ## Phase B: Implementation (after Gate 1)
