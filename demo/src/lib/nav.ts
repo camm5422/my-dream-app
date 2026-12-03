@@ -37,6 +37,8 @@ export const footerLinks: NavLink[][] = [
     { href: "/about", label: "About" },
     { href: "/sources", label: "Sources" },
     { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+    { href: "/disclaimer", label: "Disclaimer" },
   ],
 ];
 

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import LessonTemplate from "@/components/templates/LessonTemplate";
+import SimulatorTemplate from "@/components/templates/SimulatorTemplate";
 import Button from "@/components/ui/Button";
 import Callout from "@/components/ui/Callout";
 import Card, { Pill } from "@/components/ui/Card";
@@ -199,6 +201,25 @@ function Specimen({ zone, projector, taps }: { zone: Zone; projector: boolean; t
             </Callout>
             <NoticeBanner />
           </div>
+        </section>
+
+        <section>
+          <h2>Disclaimer placement</h2>
+          <p className="sec-note">
+            The lesson and simulator templates, filled with made-up content. The Pros zone shows the
+            stronger warning used for the deeper simulator tier.
+          </p>
+          <LessonTemplate kicker="Lesson · How a grid works" title="Why the lights stay on">
+            <p>Lesson text starts here.</p>
+          </LessonTemplate>
+          <div className="gap" />
+          <SimulatorTemplate
+            kicker="Play · SMR simulator"
+            title="Run a small reactor"
+            deep={zone === "pros"}
+          >
+            <Card>Simulator area (made up)</Card>
+          </SimulatorTemplate>
         </section>
 
         <section>

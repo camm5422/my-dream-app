@@ -1,0 +1,131 @@
+/* Legal and safety pages, and the disclaimer placements (milestone 04). */
+
+.legal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 716px;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+.legal h1,
+.legal h2,
+.legal p,
+.legal ul,
+.legal ol {
+  margin: 0;
+}
+.legal h1 {
+  font-size: var(--text-hero);
+}
+.legal h2 {
+  font-size: var(--text-xl);
+  margin-top: 8px;
+}
+.legal ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.2rem;
+}
+/* Jumping to a section must not hide its heading under the sticky header */
+.legal [id] {
+  scroll-margin-top: 90px;
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--muted);
+}
+.legal-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.legal-meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.legal-toc {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.legal .legal-toc ol {
+  margin-top: 6px;
+  padding-left: 1.2rem;
+}
+.legal-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.legal-kids {
+  display: grid;
+  gap: 10px;
+  background: var(--card);
+  border: 3px solid var(--info);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.legal .legal-kids h2 {
+  margin-top: 0;
+}
+
+/* A business detail still to be supplied in content/site.json */
+.placeholder {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px dashed #b78a00;
+  border-radius: 6px;
+  background: #fff3b0;
+  color: #5a4300;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* Disclaimers */
+.notice a {
+  color: inherit;
+}
+.notice-deep {
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--lc-sunshine);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.notice-deep strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+}
+
+/* Lesson and simulator templates */
+.activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.activity h1 {
+  font-size: var(--text-hero);
+  margin: 0;
+}
+.sim-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.sim-frame > .notice {
+  position: sticky;
+  bottom: 0;
+  border-radius: 0;
+}

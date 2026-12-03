@@ -12,7 +12,9 @@ export default function SiteFooter() {
             Littlecore
           </Link>
           <div>Big power from a little core.</div>
-          <p className="disclaimer">Educational, not for design. Based on public sources only.</p>
+          <p className="disclaimer">
+            Educational, not for design. Simplified and illustrative, using public sources only.
+          </p>
         </div>
         {footerLinks.map((column, i) => (
           <ul key={i}>

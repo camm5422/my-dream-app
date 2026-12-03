@@ -12,17 +12,17 @@
 - [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
-- [ ] You approve the wording and the disclaimer placement
+- [x] You approve the wording and the disclaimer placement
 - [x] You confirm base country and privacy laws that apply (e.g. PDPA, APPI, PIPA, GDPR)
 - [x] You confirm no employer-confidential or export-controlled information will be published
 
 ## Phase B: Implementation (after Gate 1)
-- [ ] Build the pages in `demo/` from the approved text
-- [ ] Build a reusable Disclaimer component and add it to lesson and simulator templates
-- [ ] Build the Sources page fed from `demo/content/data/sources.json`
-- [ ] Link all from the footer
+- [x] Build the pages in `demo/` from the approved text
+- [x] Build a reusable Disclaimer component and add it to lesson and simulator templates
+- [x] Build the Sources page fed from `demo/content/data/sources.json`
+- [x] Link all from the footer
 - [ ] Get a professional review if possible (privacy, child safeguarding)
-- [ ] Update `demo/STATUS.md`
+- [x] Update `demo/STATUS.md`
 
 ## Gate 2: Your confirmation and merge
 - [ ] You sign off the final wording
