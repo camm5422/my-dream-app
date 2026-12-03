@@ -97,8 +97,8 @@ Suggested first public launch: milestones 00-10. Classroom mode and later conten
 
 ## Open questions
 - Domain for Littlecore: register `.org`, `.co` or `.io` (`.com` is taken), after a registrar check. Also check social handles and search the trademark register before printing anything.
-- Base country: affects business registration, payment methods and child-data law (e.g. PDPA in Singapore/Malaysia, APPI in Japan, PIPA in Korea).
-- Whether children's nicknames in classroom mode need parental consent in target countries.
+- Base country is the United Kingdom; still to check which target-country child-data laws also apply (e.g. PDPA in Singapore/Malaysia, APPI in Japan, PIPA in Korea).
+- Classroom nicknames need parental consent (decided); how that consent is collected is still open.
 - Local payment methods per target country.
 - Hands-on kit design.
 - Which public data sources to cite for grid voltage and frequency by country.
