@@ -38,7 +38,7 @@ export default function KidsPage() {
             <Pill>Coming soon</Pill>
             <h3>What is electricity?</h3>
             <p>Follow a tiny spark from a power station to your lamp.</p>
-            <Button href="/learn" arrow>
+            <Button href="/learn/kids" arrow>
               Lessons
             </Button>
           </Card>
@@ -54,7 +54,7 @@ export default function KidsPage() {
             <Pill>Coming soon</Pill>
             <h3>What is a little core?</h3>
             <p>See how a small reactor boils water to make power.</p>
-            <Button href="/learn" arrow>
+            <Button href="/learn/kids" arrow>
               Lessons
             </Button>
           </Card>

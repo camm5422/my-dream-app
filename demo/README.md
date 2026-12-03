@@ -38,14 +38,58 @@ demo/
   STATUS.md      what each milestone has added so far
   src/
     app/         routes. (site)/ holds the neutral pages; kids/, students/ and pros/ have their own zone look
-    components/  SiteShell, SiteHeader, SiteFooter, PlaceholderPage
+    components/  site frame, ui/ (design system), lesson/ (lesson parts and activities)
     lib/nav.ts   menu, footer links and zone cards (edit the site map here)
-    styles/      fonts.css, tokens.css (brand), site.css (layout)
+    lib/lessons.ts, lib/markdown.ts   load and check lesson files
+    styles/      fonts.css, tokens.css (brand), site.css (layout), lessons.css
   content/
-    lessons/     Markdown lessons (front matter + body)
-    data/        JSON data (country grid data, quiz questions)
+    lessons/     one Markdown file per lesson, in kids/, students/ or pros/
+    data/        topics.json, sources.json (later: grid data, quiz questions)
   public/        static assets (brand/, fonts/)
 ```
+
+## Lessons: how content is supplied and published
+
+1. The owner sends notes in any form (typed, Word or PDF, photo, voice transcript), with the topic and zones.
+2. Claude asks about anything unclear, writes one file per zone as `status: draft`, and flags any claim it cannot match to a public source.
+3. The owner reads it on the branch preview link. Drafts show only there and in `npm run dev`, never on the live site.
+4. When the owner says "publish", set `reviewed` to that date and `status: published`. Merge only after their go-ahead.
+
+### The lesson file
+
+`content/lessons/<zone>/<name>.md`. The name becomes the address: `/learn/<zone>/<name>`.
+
+```
+---
+title: Keeping the grid in balance
+track: students          # same as the folder
+ages: 12-15
+topic: grids             # an id in data/topics.json
+order: 1                 # sets previous and next within the topic
+minutes: 8
+summary: One sentence for the lesson list.
+sources:                 # ids in data/sources.json
+  - neso-frequency
+reviewed:                # YYYY-MM-DD once the owner has checked it
+status: draft            # or published
+---
+```
+
+(The `#` notes above are for this guide. Do not put them in a real file.)
+
+The text may use: `## Heading`, `### Smaller heading`, paragraphs, `**bold**`, `_emphasis_`, links (`https://` or `/page`), bulleted and numbered lists (not nested), boxes (`> [!TIP]`, `> [!CAREFUL]` or `> [!SAFETY]`, then `> text`) and activities (`[[activity: name]]` on its own line, with the name listed in `src/components/lesson/activities.ts`).
+
+Anything else, an unknown source or activity, or `published` without a review date and a source, stops the build with a message naming the file. The disclaimer, sources box and previous/next buttons are added automatically.
+
+### Review checklist (every lesson)
+
+- [ ] Accuracy: every fact and number is right, and simplifications do not mislead.
+- [ ] Public only: nothing from an employer, a vendor or export-controlled material.
+- [ ] Sources: listed, public, the links open, and they support the claims.
+- [ ] Age fit: short sentences, new words explained, tone matches the zone.
+- [ ] Safety: nothing a child might copy and get hurt; a Safety box where needed.
+- [ ] Disclaimer: shows on the page.
+- [ ] Phone: reads well and any activity works.
 
 Rules:
 

@@ -1,0 +1,7 @@
+{
+  "_help": "Lesson topics, in the order they are listed. A lesson's 'topic' line must match an id here.",
+  "topics": [
+    { "id": "grids", "title": "How electricity and grids work" },
+    { "id": "smr", "title": "How a small modular reactor works" }
+  ]
+}

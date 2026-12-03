@@ -12,18 +12,18 @@
 - [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
-- [ ] You approve the lesson page layout and the content format
-- [ ] You approve how you will send content (notes in any format) and how Claude formats it
+- [x] You approve the lesson page layout and the content format
+- [x] You approve how you will send content (notes in any format) and how Claude formats it
 
 ## Phase B: Implementation (after Gate 1)
-- [ ] Implement the lesson template and index pages in `demo/`
-- [ ] Load Markdown lessons from `demo/content/lessons/` and JSON data from `demo/content/data/`
-- [ ] Support embedding interactives inside lessons
-- [ ] Render the sources block from front matter
-- [ ] Write a short guide in `demo/README.md`: how content is supplied and published
-- [ ] Add a review checklist (accuracy, sources, age-appropriate language, disclaimer)
-- [ ] Publish one sample lesson end to end
-- [ ] Update `demo/STATUS.md`
+- [x] Implement the lesson template and index pages in `demo/`
+- [x] Load Markdown lessons from `demo/content/lessons/` and JSON data from `demo/content/data/`
+- [x] Support embedding interactives inside lessons
+- [x] Render the sources block from front matter
+- [x] Write a short guide in `demo/README.md`: how content is supplied and published
+- [x] Add a review checklist (accuracy, sources, age-appropriate language, disclaimer)
+- [ ] Publish one sample lesson end to end (three drafts are ready; waiting for the owner to review one and say "publish")
+- [x] Update `demo/STATUS.md`
 
 ## Gate 2: Your confirmation and merge
 - [ ] You review the sample lesson on the preview URL and confirm

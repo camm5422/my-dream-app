@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { ContactEmail } from "@/components/legal/Detail";
-import { sourceGroups } from "@/lib/sources";
+import { allLessons } from "@/lib/lessons";
+import { sourceGroups, type Source } from "@/lib/sources";
 
 export const metadata: Metadata = {
   title: "Sources",
   description: "The public sources Littlecore's lessons and activities draw on.",
 };
+
+/** Planned uses from sources.json plus the title of every lesson that cites the source. */
+function usedIn(source: Source) {
+  const lessons = allLessons()
+    .filter((lesson) => lesson.sources.some((s) => s.id === source.id))
+    .map((lesson) => lesson.title);
+  return [...new Set([...source.usedIn, ...lessons])].join(", ") || "Coming soon";
+}
 
 export default function SourcesPage() {
   return (
@@ -39,7 +48,7 @@ export default function SourcesPage() {
                         {source.publisher}: {source.title}
                       </a>
                     </td>
-                    <td>{source.usedIn.join(", ")}</td>
+                    <td>{usedIn(source)}</td>
                     <td>
                       {source.note}
                       {source.checked && <div className="legal-meta">Checked {source.checked}</div>}

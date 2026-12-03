@@ -22,7 +22,7 @@ export default function ProsPage() {
         sub="Grid fundamentals, SMR systems and the standards behind them, from public sources, with the references shown."
         actions={
           <>
-            <Button href="/learn">Browse topics</Button>
+            <Button href="/learn/pros">Browse topics</Button>
             <Button href="/book" variant="secondary">
               Book a session
             </Button>
@@ -53,7 +53,7 @@ export default function ProsPage() {
             <Pill>Coming soon</Pill>
             <h3>Grids and frequency control</h3>
             <p>How grids stay in balance, with real units and standards.</p>
-            <Button href="/learn" arrow>
+            <Button href="/learn/pros" arrow>
               Lessons
             </Button>
           </Card>
@@ -61,7 +61,7 @@ export default function ProsPage() {
             <Pill>Coming soon</Pill>
             <h3>How an SMR works</h3>
             <p>Core, coolant, steam and turbine, at a generic design level.</p>
-            <Button href="/learn" arrow>
+            <Button href="/learn/pros" arrow>
               Lessons
             </Button>
           </Card>
@@ -69,7 +69,7 @@ export default function ProsPage() {
             <Pill>Later</Pill>
             <h3>I&amp;C, standards, regulators</h3>
             <p>Instrumentation and control, IAEA and IEC standards, and regulators by country.</p>
-            <Button href="/learn" variant="secondary">
+            <Button href="/learn/pros" variant="secondary">
               Lessons
             </Button>
           </Card>
