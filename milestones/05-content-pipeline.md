@@ -26,9 +26,9 @@
 - [x] Update `demo/STATUS.md`
 
 ## Gate 2: Your confirmation and merge
-- [ ] You review the sample lesson on the preview URL and confirm
-- [ ] Pull request merged into `main` (only after your go-ahead)
-- [ ] Tick this milestone in the PLAN.md index
+- [ ] You review the sample lesson on the preview URL and confirm (merged on your go-ahead before this; the lessons are still unpublished drafts)
+- [x] Pull request merged into `main` (only after your go-ahead)
+- [x] Tick this milestone in the PLAN.md index
 
 ## Done when
 You can send raw notes and a finished lesson appears on a branch preview after review.
