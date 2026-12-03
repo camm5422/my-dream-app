@@ -43,7 +43,7 @@ export default function StudentsPage() {
             <Pill>Coming soon</Pill>
             <h3>Volts, amps and watts</h3>
             <p>Real units, with sums you can check.</p>
-            <Button href="/learn">Lessons</Button>
+            <Button href="/learn/students">Lessons</Button>
           </Card>
           <Card as="article">
             <Pill>Coming soon</Pill>
@@ -63,7 +63,7 @@ export default function StudentsPage() {
           country are on their way.
         </p>
         <div className="actions">
-          <Button href="/learn" variant="secondary">
+          <Button href="/learn/students" variant="secondary">
             Lessons
           </Button>
         </div>

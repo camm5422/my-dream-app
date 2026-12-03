@@ -1,10 +1,11 @@
 {
-  "_help": "Public sources listed on the Sources page. Add a source to its group. 'checked' is the date someone last opened the link and confirmed the title, e.g. 3 December 2026; leave it empty until then. A group with no sources shows a 'coming with its lesson' line.",
+  "_help": "Public sources listed on the Sources page. Add a source to its group. 'id' is the short name lessons use to cite it and must be unique. 'usedIn' is for planned or non-lesson uses; lessons that cite the source are added automatically. 'checked' is the date someone last opened the link and confirmed the title, e.g. 3 December 2026; leave it empty until then. A group with no sources shows a 'coming with its lesson' line.",
   "groups": [
     {
       "title": "International bodies",
       "sources": [
         {
+          "id": "iaea-pris",
           "publisher": "IAEA",
           "title": "Power Reactor Information System (PRIS)",
           "url": "https://pris.iaea.org/pris/",
@@ -13,6 +14,7 @@
           "checked": ""
         },
         {
+          "id": "iaea-smr-2024",
           "publisher": "IAEA",
           "title": "Small Modular Reactors: Advances in SMR Developments 2024",
           "url": "https://inis.iaea.org/records/3eh40-6pp56",
@@ -21,6 +23,7 @@
           "checked": ""
         },
         {
+          "id": "iaea-safety-standards",
           "publisher": "IAEA",
           "title": "Safety Standards",
           "url": "https://www.iaea.org/resources/safety-standards",
@@ -32,7 +35,35 @@
     },
     {
       "title": "Grids and electricity",
-      "sources": []
+      "sources": [
+        {
+          "id": "eia-delivery",
+          "publisher": "U.S. Energy Information Administration",
+          "title": "Electricity explained: Delivery to consumers",
+          "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+          "usedIn": [],
+          "note": "How power gets from power stations to homes",
+          "checked": "3 December 2026"
+        },
+        {
+          "id": "neso-frequency",
+          "publisher": "National Energy System Operator (Great Britain)",
+          "title": "What is frequency?",
+          "url": "https://www.neso.energy/energy-101/electricity-explained/how-do-we-balance-grid/what-frequency",
+          "usedIn": [],
+          "note": "Frequency, supply and demand",
+          "checked": "3 December 2026"
+        },
+        {
+          "id": "neso-inertia",
+          "publisher": "National Energy System Operator (Great Britain)",
+          "title": "Energy Explained: How inertia keeps the lights on",
+          "url": "https://www.neso.energy/news/how-inertia-keeps-lights",
+          "usedIn": [],
+          "note": "Inertia and sudden changes",
+          "checked": "3 December 2026"
+        }
+      ]
     }
   ]
 }

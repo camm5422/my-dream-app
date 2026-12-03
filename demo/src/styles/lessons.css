@@ -1,0 +1,120 @@
+/* Lesson list and lesson pages (milestone 05). Semantic tokens only, so zones and projector follow. */
+
+.lesson,
+.lesson-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.lesson {
+  max-width: 716px;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+.lesson h1,
+.lesson h2,
+.lesson h3,
+.lesson p,
+.lesson ul,
+.lesson ol,
+.lesson-list h1,
+.lesson-list h2,
+.lesson-list p {
+  margin: 0;
+}
+.lesson h2,
+.lesson-list h2 {
+  font-size: var(--text-xl);
+}
+.lesson .activity h2 {
+  margin-top: 8px;
+}
+.lesson ul,
+.lesson ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.4rem;
+}
+.lesson-list h1 {
+  font-size: var(--text-hero);
+}
+.lesson-list section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.lesson-list .card h2,
+.lesson-list .card h3 {
+  font-size: var(--text-lg);
+}
+.lesson-back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--tap-min);
+  font-weight: 700;
+}
+.lesson-meta,
+.track-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lesson-meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.draft-tag {
+  border: 2px dashed var(--warn);
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.activity-slot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 180px;
+  border: 3px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+.activity-slot strong {
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+}
+.lesson .lesson-sources {
+  display: grid;
+  gap: 8px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: var(--text-sm);
+}
+.lesson .lesson-sources h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.lesson-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.lesson-pager .btn {
+  padding-block: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+@media (min-width: 600px) {
+  .lesson-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+}
