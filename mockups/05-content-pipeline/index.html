@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 Content pipeline</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../../demo/src/styles/components.css">
+  <style>
+    /* ---------- Review controls (page chrome, not part of the site) ---------- */
+    body { background: #e9edf3; color: var(--lc-ink); }
+    .wrap { max-width: 1200px; }
+    .controls { position: sticky; top: 0; z-index: 30; background: #e9edf3; padding: 8px 0; display: grid; gap: 8px; border-bottom: 1px solid #b9c2d3; }
+    .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctl-row b { font-size: var(--text-sm); min-width: 56px; }
+    .ctl-row button { min-height: var(--tap-min); padding: 0 16px; border: 2px solid var(--lc-teal-deep); border-radius: 14px; background: #fff; color: var(--lc-teal-deep); font: inherit; font-weight: 700; cursor: pointer; }
+    .ctl-row button[aria-pressed="true"] { background: var(--lc-teal-deep); color: #fff; }
+    .ctl-row button:disabled { opacity: .4; cursor: default; }
+    #out { margin: 16px 0 40px; }
+    #out.phone .stage { width: 100%; max-width: 390px; margin-inline: auto; }
+
+    /* ---------- Stage: one themed copy of a site page ---------- */
+    .stage { container-type: inline-size; container-name: stage; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--base-size); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(16, 34, 43, .25); }
+    .stage h1, .stage h2, .stage h3 { font-family: var(--font-head); font-weight: var(--head-weight); margin: 0; line-height: 1.2; }
+    .stage p { margin: 0; }
+    .stage a:not(.btn) { color: var(--accent); }
+    .x-header { background: var(--card); border-bottom: 4px solid var(--accent2); padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 64px; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; }
+    .x-header img { width: 40px; height: 40px; }
+    .x-footer { background: var(--card); border-top: 1px solid var(--muted); padding: 20px 16px; font-size: var(--text-sm); color: var(--muted); }
+    .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 16px 40px; max-width: 760px; margin: 0 auto; }
+    @container stage (min-width: 700px) { .pg { padding: 32px 32px 56px; } }
+    .pg h1 { font-size: var(--text-hero); }
+    .pg h2 { font-size: var(--text-xl); margin-top: 8px; }
+    .pg h3 { font-size: var(--text-lg); }
+    .pg ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+    .crumb { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 700; justify-self: start; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: var(--text-sm); }
+    .draft-tag { border: 2px dashed #b78a00; background: #fff3b0; color: #5a4300; border-radius: 6px; padding: 2px 8px; font-weight: 800; font-size: .75rem; }
+    .activity-slot { border: 3px dashed var(--muted); border-radius: var(--radius); min-height: 180px; display: grid; place-items: center; align-content: center; gap: 6px; text-align: center; padding: 16px; color: var(--muted); }
+    .activity-slot b { font-family: var(--font-head); font-size: var(--text-lg); color: var(--text); }
+    .sources { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 8px; font-size: var(--text-sm); }
+    .pn { display: grid; gap: 12px; }
+    @container stage (min-width: 600px) { .pn { grid-template-columns: 1fr 1fr; } }
+    .pn .btn { padding: 8px 16px; line-height: 1.25; text-align: center; }
+    .tracks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grid { display: grid; gap: 14px; }
+    @container stage (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card h3 { font-size: var(--text-lg); }
+    .card.soon { opacity: .75; }
+
+    /* ---------- Review-only panels ---------- */
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(16, 34, 43, .15); }
+    .panel h2 { margin-top: 8px; }
+    .panel pre { background: var(--lc-night); color: #e8f3f2; border-radius: 12px; padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: .8rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .panel table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .panel th, .panel td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d5dbe8; vertical-align: top; }
+    .panel li { margin-bottom: 6px; }
+    .panel code { font-family: var(--font-mono); font-size: .85em; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Milestone 05 mockup</p>
+    <h1>Content pipeline</h1>
+    <p class="mock-note">Layout and file format for review. The lesson wording and sources are placeholders, not checked content.</p>
+
+    <section class="controls" aria-label="Review controls">
+      <div class="ctl-row" role="group" aria-label="Page">
+        <b>Page</b>
+        <button data-page="index">Lesson list</button>
+        <button data-page="lesson">Lesson page</button>
+        <button data-page="file">The lesson file</button>
+        <button data-page="send">How you send content</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Zone and view">
+        <b>View</b>
+        <button data-track="kids">Kids</button>
+        <button data-track="students">Students</button>
+        <button data-track="pros">Pros</button>
+        <button data-width="phone">Phone</button>
+        <button data-width="desktop">Desktop</button>
+        <button data-width="projector">Projector</button>
+      </div>
+    </section>
+
+    <div id="out"></div>
+  </main>
+
+  <!-- ===================== Sample lesson files (one per zone) ===================== -->
+<script type="text/markdown" id="md-kids">
+---
+title: Where does your light come from?
+track: kids
+ages: 8-11
+topic: grids
+order: 1
+minutes: 5
+summary: Follow the electricity from a power station to your bedroom lamp.
+sources:
+  - example-energy-guide
+reviewed:
+status: draft
+---
+
+Click! You press a switch and the light comes on. But where does that power come from?
+
+## A very long path
+
+Cori says: electricity travels from a **power station** to your home along wires. All those wires joined together are called the **grid**.
+
+- The power station makes electricity.
+- Tall towers carry it a long way.
+- Smaller wires bring it to your street.
+
+> [!SAFETY]
+> Never touch sockets, loose wires or anything inside a power box. Ask a grown-up for help.
+
+## Your turn
+
+[[activity: build-the-path]]
+
+## What did you find out?
+
+When lots of people switch things on, the power stations must work harder.
+</script>
+
+<script type="text/markdown" id="md-students">
+---
+title: Keeping the grid in balance
+track: students
+ages: 12-15
+topic: grids
+order: 1
+minutes: 8
+summary: Why supply must match demand every second, and what 50 hertz tells you.
+sources:
+  - example-energy-guide
+  - example-grid-operator
+reviewed:
+status: draft
+---
+
+Your mission: keep the city lit. Every second, power stations must make about as much electricity as people are using.
+
+## Frequency is the score
+
+In Singapore the grid runs at about **50 Hz** (fifty hertz). If people use more than is being made, the frequency starts to fall. If too much is being made, it rises.
+
+- **Demand** is what everyone is using.
+- **Supply** is what power stations are making.
+- **Frequency** shows whether the two match.
+
+> [!TIP]
+> Not every country uses 50 Hz. Some use 60 Hz, and Japan uses both.
+
+## Try it
+
+[[activity: balance-the-grid]]
+
+## Why it matters
+
+Operators watch the frequency all day and all night, and add or reduce supply to hold it steady.
+</script>
+
+<script type="text/markdown" id="md-pros">
+---
+title: Grid frequency and active power balance
+track: pros
+ages: 16+
+topic: grids
+order: 1
+minutes: 12
+summary: How inertia and reserves hold frequency after a loss of generation.
+sources:
+  - example-grid-operator
+  - example-grid-code
+reviewed:
+status: draft
+---
+
+System frequency holds at its nominal value while mechanical power into the generators matches electrical load plus losses.
+
+## After a unit trips
+
+Frequency falls. The rate of fall depends on the size of the lost infeed and on system **inertia**.
+
+- **Inertial response:** stored rotating energy, immediate.
+- **Primary reserve:** governor action, over seconds.
+- **Secondary reserve:** restores nominal frequency, over minutes.
+
+> [!CAREFUL]
+> The values in the activity are illustrative. Real limits are set by each country's grid code.
+
+## Explore
+
+[[activity: frequency-trace]]
+
+## Where small modular reactors fit
+
+A later lesson looks at how a generic SMR can follow load.
+</script>
+
+<script>
+/* Fake data. In the real site titles and links come from demo/content/data/sources.json. */
+const SOURCES = {
+  "example-energy-guide":  "Example publisher: introduction to electricity (real source to be chosen)",
+  "example-grid-operator": "Example grid operator: how the system is balanced (real source to be chosen)",
+  "example-grid-code":     "Example regulator: transmission code (real source to be chosen)"
+};
+const ZONES = {
+  kids:     { name: "Kids zone",     ages: "8-11",  next: "What is inside a power station?",
+              soon: ["What is inside a power station?", "Meet the little core"] },
+  students: { name: "Students zone", ages: "12-15", next: "Volts around the world",
+              soon: ["Volts around the world", "Inside a small modular reactor"] },
+  pros:     { name: "Pros zone",     ages: "16+",   next: "Voltage and reactive power",
+              soon: ["Voltage and reactive power", "SMR electrical systems: a generic view"] }
+};
+const state = { page: "index", track: "students", width: "phone" };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const raw = t => document.getElementById("md-" + t).textContent.trim();
+
+/* A very small reader for the planned format, enough for these samples. */
+function parse(text) {
+  const [, head, body] = text.replace(/\r/g, "").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = {};
+  let list = null;
+  head.split("\n").forEach(line => {
+    const item = line.match(/^\s+-\s+(.*)$/);
+    if (item) { meta[list].push(item[1]); return; }
+    const [, key, value] = line.match(/^(\w+):\s*(.*)$/);
+    if (!value && key === "sources") { list = key; meta[key] = []; } else meta[key] = value;
+  });
+  return { meta, body: body.trim() };
+}
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const CALLOUTS = { TIP: ["", "Tip"], CAREFUL: ["warn", "Careful"], SAFETY: ["danger", "Safety"] };
+function toHtml(body) {
+  return body.split(/\n\s*\n/).map(block => {
+    let m;
+    if ((m = block.match(/^## (.*)$/))) return `<h2>${inline(m[1])}</h2>`;
+    if ((m = block.match(/^\[\[activity:\s*([\w-]+)\]\]$/)))
+      return `<div class="activity-slot"><b>Activity goes here</b><span>${m[1]}</span><span>Built in a later milestone</span></div>`;
+    if ((m = block.match(/^> \[!(TIP|CAREFUL|SAFETY)\]\n([\s\S]*)$/))) {
+      const [cls, title] = CALLOUTS[m[1]];
+      return `<div class="callout ${cls}"><span class="callout-icon" aria-hidden="true">${icon}</span><strong>${title}</strong><p>${inline(m[2].replace(/^> ?/gm, ""))}</p></div>`;
+    }
+    if (block.startsWith("- "))
+      return `<ul>${block.split("\n").map(l => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
+    return `<p>${inline(block)}</p>`;
+  }).join("");
+}
+const icon = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const notice = `<div class="notice" role="note">${icon}<span>Educational, not for design. Simplified and illustrative, using public sources only. <a href="#" style="color:inherit">Read more</a></span></div>`;
+
+function frame(inner) {
+  const view = state.width === "projector" ? ' data-view="projector"' : "";
+  return `<div class="stage" data-track="${state.track}"${view}>
+    <header class="x-header"><img src="../../demo/public/brand/logo-mark.svg" alt="">Littlecore</header>
+    ${inner}
+    <footer class="x-footer">Educational, not for design. About · Sources · Privacy · Terms · Disclaimer</footer></div>`;
+}
+
+function lessonList() {
+  const z = ZONES[state.track];
+  const { meta } = parse(raw(state.track));
+  const tabs = Object.keys(ZONES).map(t =>
+    `<button class="btn ${t === state.track ? "" : "secondary"}" data-zone="${t}">${ZONES[t].name.replace(" zone", "")}</button>`).join("");
+  const soon = z.soon.map(title =>
+    `<article class="card soon"><span class="pill">Coming soon</span><h3>${title}</h3><p>This lesson is being written.</p></article>`).join("");
+  return frame(`<div class="pg">
+    <span class="label">Lessons · ages ${z.ages}</span>
+    <h1>${z.name} lessons</h1>
+    <div class="tracks">${tabs}</div>
+    <h2>How electricity and grids work</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta"><span class="pill">${meta.minutes} min</span><span class="draft-tag">Draft: preview only</span></div>
+        <h3>${meta.title}</h3><p>${meta.summary}</p>
+        <button class="btn btn-go" data-page="lesson">Start lesson</button>
+      </article>
+      ${soon}
+    </div></div>`);
+}
+
+function lessonPage() {
+  const z = ZONES[state.track];
+  const { meta, body } = parse(raw(state.track));
+  return frame(`<article class="pg">
+    <a class="crumb" href="#" data-page="index">← All ${z.name} lessons</a>
+    <span class="label">Lesson · ages ${meta.ages} · ${meta.minutes} min</span>
+    <h1>${meta.title}</h1>
+    <div class="meta"><span class="draft-tag">Draft: preview only</span><span>Not yet reviewed</span></div>
+    ${notice}
+    ${toHtml(body)}
+    <section class="sources"><h3>Sources</h3>
+      <ul>${meta.sources.map(id => `<li><a href="#">${SOURCES[id]}</a></li>`).join("")}</ul>
+      <span>Last reviewed: ${meta.reviewed || "not yet"}</span></section>
+    <nav class="pn" aria-label="Previous and next">
+      <button class="btn secondary" disabled>← This is the first lesson</button>
+      <button class="btn" disabled>Next: ${z.next} (coming soon)</button>
+    </nav></article>`);
+}
+
+function filePage() {
+  return `<section class="panel">
+    <h2>One lesson is one text file</h2>
+    <p>You never have to edit this. Claude writes it from your notes. This is the file behind the <b>${ZONES[state.track].name}</b> lesson page (use the zone buttons to see the others).</p>
+    <p><code>demo/content/lessons/${state.track}/${state.track === "kids" ? "where-light-comes-from" : state.track === "pros" ? "frequency-and-power-balance" : "grid-balance"}.md</code></p>
+    <pre>${esc(raw(state.track))}</pre>
+    <h2>The settings at the top</h2>
+    <table>
+      <tr><th>Line</th><th>What it does</th></tr>
+      <tr><td><code>title</code>, <code>summary</code>, <code>minutes</code></td><td>Shown on the lesson list and the lesson page.</td></tr>
+      <tr><td><code>track</code>, <code>ages</code></td><td>Which zone, and so which look and tone.</td></tr>
+      <tr><td><code>topic</code>, <code>order</code></td><td>Groups the list and sets previous and next.</td></tr>
+      <tr><td><code>sources</code></td><td>Short names of entries in the one sources list. Title and link are written once, and the Sources page shows which lessons use each.</td></tr>
+      <tr><td><code>reviewed</code></td><td>The date you last checked the lesson.</td></tr>
+      <tr><td><code>status</code></td><td><code>draft</code> shows only on preview links. <code>published</code> shows on the live site, and only works with a review date and at least one source.</td></tr>
+    </table>
+    <h2>Extras inside the text</h2>
+    <table>
+      <tr><th>You see</th><th>Written as</th></tr>
+      <tr><td>Heading</td><td><code>## Heading</code></td></tr>
+      <tr><td>Bold word</td><td><code>**word**</code></td></tr>
+      <tr><td>Tip, Careful or Safety box</td><td><code>&gt; [!TIP]</code> then <code>&gt; the text</code></td></tr>
+      <tr><td>Simulator or game</td><td><code>[[activity: name]]</code> on its own line</td></tr>
+    </table>
+    <p>The disclaimer, sources box and previous/next buttons are added automatically, so a lesson cannot be published without them.</p></section>`;
+}
+
+function sendPage() {
+  return `<section class="panel">
+    <h2>How a lesson gets made</h2>
+    <ol>
+      <li><b>You send notes</b> in a chat with Claude, in any form: typed bullets, a Word or PDF file, a photo of a whiteboard, or a pasted voice transcript. Say the topic and which zones.</li>
+      <li><b>Claude asks</b> about anything unclear, then writes one lesson file per zone in that zone's voice, on its own branch, marked <code>draft</code>.</li>
+      <li><b>Claude flags</b> any claim it could not match to a public source. Nothing is invented to fill a gap.</li>
+      <li><b>You read it</b> on the preview link on your phone and reply with changes in plain words.</li>
+      <li><b>You say "publish"</b>. Claude sets the review date, changes the status to <code>published</code> and asks before merging to the live site.</li>
+    </ol>
+    <h2>A good message looks like this</h2>
+    <pre>New lesson: why do we need transformers?
+Zones: Students and Pros
+Notes: step up for long distance, less current so less
+loss in the lines, step down near homes. Only AC.
+Sources I know: (links if you have them)</pre>
+    <h2>Review checklist (every lesson)</h2>
+    <ul>
+      <li><b>Accuracy:</b> every fact and number is right, and simplifications are not misleading.</li>
+      <li><b>Public only:</b> nothing from an employer, a vendor or export-controlled material.</li>
+      <li><b>Sources:</b> listed, public, and the links open.</li>
+      <li><b>Age fit:</b> short sentences, new words explained, tone matches the zone.</li>
+      <li><b>Safety:</b> nothing a child might copy and get hurt; a Safety box where needed.</li>
+      <li><b>Disclaimer:</b> shows on the page.</li>
+      <li><b>Phone:</b> reads well and any activity works.</li>
+    </ul></section>`;
+}
+
+function render() {
+  const pages = { index: lessonList, lesson: lessonPage, file: filePage, send: sendPage };
+  const out = document.getElementById("out");
+  out.className = state.width;
+  out.innerHTML = pages[state.page]();
+  document.querySelectorAll(".controls button").forEach(b => {
+    const [key, value] = Object.entries(b.dataset)[0];
+    b.setAttribute("aria-pressed", state[key] === value);
+  });
+  history.replaceState(null, "", `#${state.page}-${state.track}-${state.width}`);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-page], [data-zone], [data-track], [data-width]");
+  if (!el || el.classList.contains("stage")) {
+    if (e.target.closest(".stage a")) e.preventDefault();
+    return;
+  }
+  e.preventDefault();
+  Object.assign(state, el.dataset, el.dataset.zone ? { track: el.dataset.zone } : {});
+  render();
+});
+
+const [page, track, width] = location.hash.slice(1).split("-");
+if (page) Object.assign(state, { page, track, width });
+render();
+</script>
+</body>
+</html>

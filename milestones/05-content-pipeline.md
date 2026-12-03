@@ -5,11 +5,11 @@
 **Goal:** A simple, repeatable way to turn your notes into lessons on the site.
 
 ## Phase A: Mockup
-- [ ] Create branch `milestone/05-content-pipeline` from `main`
-- [ ] Build an HTML mockup of a lesson page per track (title, age band, sources block, embedded activity placeholder, disclaimer, next/previous)
-- [ ] Build an HTML mockup of the lesson index per track
-- [ ] Write a sample lesson file showing the planned Markdown front matter (title, track, age band, topic, sources, last reviewed)
-- [ ] Link from `mockups/index.html`, commit and push
+- [x] Create branch `milestone/05-content-pipeline` from `main`
+- [x] Build an HTML mockup of a lesson page per track (title, age band, sources block, embedded activity placeholder, disclaimer, next/previous)
+- [x] Build an HTML mockup of the lesson index per track
+- [x] Write a sample lesson file showing the planned Markdown front matter (title, track, age band, topic, sources, last reviewed)
+- [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
 - [ ] You approve the lesson page layout and the content format
