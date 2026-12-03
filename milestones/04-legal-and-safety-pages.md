@@ -25,9 +25,11 @@
 - [x] Update `demo/STATUS.md`
 
 ## Gate 2: Your confirmation and merge
-- [ ] You sign off the final wording
-- [ ] Pull request merged into `main` (only after your go-ahead)
-- [ ] Tick this milestone in the PLAN.md index
+- [x] You sign off the final wording (owner gave the go-ahead to merge)
+- [x] Pull request merged into `main` (only after your go-ahead)
+- [x] Tick this milestone in the PLAN.md index
+
+**Carried over (owner's to do; the live site shows placeholders until the first is done):** add the UEN and business address to `demo/content/site.json`; click-check the three source links and record the date in `demo/content/data/sources.json`; work-pass, ACRA registration and employer-contract checks before taking bookings; professional review of privacy, terms and safeguarding.
 
 ## Done when
 All pages exist, are linked from the footer, and you have signed off the wording.
