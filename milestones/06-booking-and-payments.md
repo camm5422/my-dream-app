@@ -5,11 +5,13 @@
 **Goal:** Visitors can book and pay for sessions; schools can enquire and be invoiced.
 
 ## Phase A: Mockup
-- [ ] Create branch `milestone/06-booking-and-payments` from `main`
-- [ ] Build an HTML mockup of `/book`: session types (individual, small group, school visit, online workshop), fake prices, calendar embed placeholder, payment step placeholder, confirmation screen
-- [ ] Build an HTML mockup of the school/group enquiry form and invoice request
-- [ ] Mock country/currency selection and local payment method icons
-- [ ] Link from `mockups/index.html`, commit and push
+- [x] Create branch `milestone/06-booking-and-payments` from `main`
+- [x] Build an HTML mockup of `/book`: session types (individual, small group, school visit, online workshop), fake prices, calendar embed placeholder, payment step placeholder, confirmation screen
+- [x] Build an HTML mockup of the school/group enquiry form and invoice request
+- [x] Mock country/currency selection and local payment method icons
+- [x] Link from `mockups/index.html`, commit and push
+
+Booking tool, open question (checked 11 December 2026): Calendly's [Stripe help page](https://calendly.com/help/calendly-stripe) lists only AUD, CAD, EUR, GBP and USD, with no PayNow, and payments need a paid plan. This clashes with S$ pricing. Suggested instead: Cal.com (its free plan includes Stripe payments; S$ and PayNow still to be tested). Waiting for the owner's choice.
 
 ## Gate 1: Your review of the mockup
 - [ ] You approve the booking flow, session types and price display
