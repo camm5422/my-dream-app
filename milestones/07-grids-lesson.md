@@ -5,11 +5,11 @@
 **Goal:** First complete lesson with an interactive: voltage and frequency by country.
 
 ## Phase A: Mockup
-- [ ] Create branch `milestone/07-grids-lesson` from `main`
-- [ ] Build a working HTML mockup of the country explorer (pick a country, see voltage, frequency, plug, "why it matters") using a few sample countries in an inline JS array
-- [ ] Mock the lesson text for each track (Kids, Students, Pros) with placeholder wording
-- [ ] Mock the "plug in the wrong one" explainer
-- [ ] Link from `mockups/index.html`, commit and push
+- [x] Create branch `milestone/07-grids-lesson` from `main`
+- [x] Build a working HTML mockup of the country explorer (pick a country, see voltage, frequency, plug, "why it matters") using a few sample countries in an inline JS array
+- [x] Mock the lesson text for each track (Kids, Students, Pros) with placeholder wording
+- [x] Mock the "plug in the wrong one" explainer
+- [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
 - [ ] You approve the explorer interaction and lesson structure
