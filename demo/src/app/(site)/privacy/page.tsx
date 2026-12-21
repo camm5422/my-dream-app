@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ContactEmail, Detail } from "@/components/legal/Detail";
+import { bookingOpen } from "@/lib/booking";
 import { site } from "@/lib/site";
+
+/** The enquiry form sends through Resend only once its key is set in Vercel. Read at build time. */
+const formSendsEmail = Boolean(process.env.RESEND_API_KEY);
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -70,7 +74,12 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Learning pages and activities:</strong> nothing personal. There are no accounts
-          and no sign-up forms.
+          and no sign-up.
+        </li>
+        <li>
+          <strong>School and group enquiries:</strong> what an adult types into the enquiry form,
+          such as school, name, work email, group size and any invoice details, so we can reply and
+          arrange the session. Please do not include pupils&apos; names.
         </li>
         <li>
           <strong>Technical logs:</strong> our hosting provider (Vercel) keeps standard server logs,
@@ -110,8 +119,8 @@ export default function PrivacyPage() {
             <td>As long as Singapore tax rules require</td>
           </tr>
           <tr>
-            <td>Emails</td>
-            <td>Answer you</td>
+            <td>Emails and enquiries</td>
+            <td>Answer you and arrange sessions</td>
             <td>As long as needed to deal with your message</td>
           </tr>
           <tr>
@@ -145,7 +154,7 @@ export default function PrivacyPage() {
             <td>Technical logs (IP address, browser, page)</td>
           </tr>
           <tr>
-            <td>Calendly</td>
+            <td>Cal.com</td>
             <td>Booking a session</td>
             <td>Name, email, chosen time, any notes you type</td>
           </tr>
@@ -154,14 +163,20 @@ export default function PrivacyPage() {
             <td>Taking payment</td>
             <td>Payment details, handled by the provider, not stored by us</td>
           </tr>
+          {formSendsEmail && (
+            <tr>
+              <td>Resend</td>
+              <td>Delivering the enquiry form to our email</td>
+              <td>What you type into the form</td>
+            </tr>
+          )}
         </tbody>
       </table>
-      {/* Remove the first sentence when milestone 06 switches booking on */}
       <p>
-        Online booking is not open yet. Each service has its own privacy policy. Please read it
-        before you book. Bookings should be made by an adult. Some of these services process
-        information outside Singapore. We only use services that protect it to a standard comparable
-        with Singapore law.
+        {!bookingOpen && "Online booking is not open yet. "}
+        Each service has its own privacy policy. Please read it before you book. Bookings should be
+        made by an adult. Some of these services process information outside Singapore. We only use
+        services that protect it to a standard comparable with Singapore law.
       </p>
 
       <h2 id="classroom">Classroom mode</h2>

@@ -1,0 +1,45 @@
+{
+  "_help": "Sessions shown on /book. price is whole Singapore dollars. link is the Cal.com booking page for that session, e.g. https://cal.com/your-name/one-to-one. While link is empty, that session shows 'Ask about this session' and cannot be paid for online. See BOOKING-SETUP.md. enquiryOnly sessions never take online payment.",
+  "sessions": [
+    {
+      "id": "one-to-one",
+      "name": "One-to-one session",
+      "who": "1 learner, ages 8-18 or early career",
+      "where": "Online",
+      "length": "45 minutes",
+      "price": 60,
+      "per": "per session",
+      "link": ""
+    },
+    {
+      "id": "small-group",
+      "name": "Small group",
+      "who": "2 to 6 learners",
+      "where": "Online",
+      "length": "60 minutes",
+      "price": 150,
+      "per": "per group",
+      "link": ""
+    },
+    {
+      "id": "online-workshop",
+      "name": "Online workshop",
+      "who": "7 to 30 learners",
+      "where": "Online",
+      "length": "90 minutes",
+      "price": 320,
+      "per": "per workshop",
+      "link": ""
+    },
+    {
+      "id": "school-visit",
+      "name": "School visit",
+      "who": "A class of up to 30",
+      "where": "In person, Singapore",
+      "length": "Half day",
+      "price": 600,
+      "per": "per visit, from",
+      "enquiryOnly": true
+    }
+  ]
+}
