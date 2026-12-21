@@ -44,8 +44,8 @@ Gate 1 approved 21 December 2026 ("approve and implement and deploy on vercel").
 
 ## Gate 2: Your confirmation and merge
 - [ ] You check the data and play the explorer on your phone
-- [ ] Pull request merged into `main` (only after your go-ahead)
-- [ ] Tick this milestone in the PLAN.md index
+- [x] Pull request merged into `main` (only after your go-ahead)
+- [x] Tick this milestone in the PLAN.md index
 
 ## Done when
 The lesson and explorer are live, accurate, sourced and playable on a phone.
