@@ -24,11 +24,13 @@ As built, differing from the mockup: the booking buttons open the Cal.com page (
 - [ ] Create a Stripe account for your base country and connect it
 - [ ] Research local payment methods for the target countries and enable the main ones
 - [ ] Embed booking on `/book` in `demo/`
-- [ ] Add the school/group enquiry form that emails you (keys and secrets in environment variables, never committed)
-- [ ] Create an invoice template for schools
-- [ ] Set up confirmation emails and timezone handling; add refund text from milestone 04
+- [x] Add the school/group enquiry form that emails you (keys and secrets in environment variables, never committed). Sends by itself once `RESEND_API_KEY` is set; until then it opens the visitor's email app
+- [x] Create an invoice template for schools (`Littlecore-invoice-template.docx`, outside the repo)
+- [ ] Set up confirmation emails and timezone handling; add refund text from milestone 04 (refund text is on `/book`; the rest comes with Cal.com)
 - [ ] Test in Stripe test mode, then with a small real payment
-- [ ] Update `demo/STATUS.md`
+- [x] Update `demo/STATUS.md`
+
+Owner steps for the open boxes: `demo/BOOKING-SETUP.md`.
 
 ## Gate 2: Your confirmation and merge
 - [ ] You make a test booking and payment yourself and confirm
