@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 Grids lesson</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../../demo/src/styles/components.css">
+  <style>
+    /* ---------- Review controls (page chrome, not part of the site) ---------- */
+    body { background: #e9edf3; color: var(--lc-ink); }
+    .wrap { max-width: 1200px; }
+    .controls { position: sticky; top: 0; z-index: 30; background: #e9edf3; padding: 8px 0; display: grid; gap: 8px; border-bottom: 1px solid #b9c2d3; }
+    .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctl-row b { font-size: var(--text-sm); min-width: 56px; }
+    .ctl-row button { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--lc-teal-deep); border-radius: 14px; background: #fff; color: var(--lc-teal-deep); font: inherit; font-weight: 700; cursor: pointer; }
+    .ctl-row button[aria-pressed="true"] { background: var(--lc-teal-deep); color: #fff; }
+    #out { margin: 16px 0 40px; }
+    #out.phone .stage { max-width: 390px; margin-inline: auto; }
+
+    /* ---------- Stage: one themed copy of a site page ---------- */
+    .stage { container-type: inline-size; container-name: stage; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--base-size); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(16, 34, 43, .25); }
+    .stage h1, .stage h2, .stage h3 { font-family: var(--font-head); font-weight: var(--head-weight); margin: 0; line-height: 1.2; }
+    .stage p { margin: 0; }
+    .stage a { color: var(--accent); }
+    .x-header { background: var(--card); border-bottom: 4px solid var(--accent2); padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 64px; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; }
+    .x-header img { width: 40px; height: 40px; }
+    .x-footer { background: var(--card); border-top: 1px solid var(--muted); padding: 20px 16px; font-size: var(--text-sm); color: var(--muted); }
+    .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 16px 40px; max-width: 760px; margin: 0 auto; }
+    @container stage (min-width: 700px) { .pg { padding: 32px 32px 56px; } }
+    .pg h1 { font-size: var(--text-hero); }
+    .pg h2 { font-size: var(--text-xl); margin-top: 8px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: var(--text-sm); }
+    .draft-tag { border: 2px dashed #b78a00; background: #fff3b0; color: #5a4300; border-radius: 6px; padding: 2px 8px; font-weight: 800; font-size: .75rem; }
+
+    /* ---------- Activities ---------- */
+    .activity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .activity h3 { font-size: var(--text-lg); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .statbox { border: 2px solid var(--muted); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 2px; }
+    .statbox b { font-family: var(--font-head); font-size: 2rem; line-height: 1.1; }
+    .statbox span { font-size: var(--text-sm); color: var(--muted); }
+    .sockets { display: flex; flex-wrap: wrap; gap: 12px; }
+    .sockets figure { margin: 0; text-align: center; font-size: var(--text-sm); font-weight: 700; }
+    .sockets svg { width: 72px; height: 72px; display: block; }
+    .wave { width: 100%; height: auto; border: 2px solid var(--muted); border-radius: var(--radius); }
+    .small { font-size: var(--text-sm); color: var(--muted); }
+    .field { display: grid; gap: 4px; font-weight: 700; }
+    .field select { width: 100%; min-height: var(--tap-min); padding: 8px 12px; border: 2px solid var(--muted); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+    .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .checks li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+    .mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--info); color: var(--info); font-weight: 800; }
+    .mark.warn { border-color: var(--warn); color: var(--warn); }
+    .mark.danger { border-color: var(--danger); color: var(--danger); }
+
+    /* ---------- Review-only panel ---------- */
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(16, 34, 43, .15); }
+    .panel h2 { font-family: var(--font-head); margin-top: 8px; }
+    .panel li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Milestone 07 mockup</p>
+    <h1>Grids lesson: electricity around the world</h1>
+    <p class="mock-note">Draft wording and sample data for six countries. The values have not yet been checked against a source. Try each zone, then read "For you to decide".</p>
+
+    <section class="controls" aria-label="Review controls">
+      <div class="ctl-row" role="group" aria-label="Page">
+        <b>Page</b>
+        <button data-page="lesson">Whole lesson</button>
+        <button data-page="explorer">Country explorer</button>
+        <button data-page="plug">Wrong plug</button>
+        <button data-page="decide">For you to decide</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Zone">
+        <b>Zone</b>
+        <button data-track="kids">Kids</button>
+        <button data-track="students">Students</button>
+        <button data-track="pros">Pros</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Width">
+        <b>View</b>
+        <button data-width="phone">Phone</button>
+        <button data-width="desktop">Desktop</button>
+        <button data-width="projector">Projector</button>
+      </div>
+    </section>
+
+    <div id="out"></div>
+  </main>
+
+<script>
+/* ---------- Sample data (Phase B checks every value and records its source) ---------- */
+const COUNTRIES = {
+  SG: { name: "Singapore", volts: 230, high: "400 V three-phase", hz: 50, plugs: ["G"],
+        kids: "Singapore uses big plugs with three flat pins.",
+        why: "A charger or kettle made for 230 V and 50 Hz is at home here." },
+  GB: { name: "United Kingdom", volts: 230, high: "400 V three-phase", hz: 50, plugs: ["G"],
+        kids: "The UK uses the same kind of plug as Singapore.",
+        why: "Same voltage, frequency and plug as Singapore." },
+  US: { name: "United States", volts: 120, high: "240 V split-phase for large appliances", hz: 60, plugs: ["A", "B"],
+        kids: "Plugs here have flat pins. The push is gentler.",
+        why: "Devices made only for 120 V can be damaged on a 230 V supply." },
+  JPE: { name: "Japan (east)", volts: 100, high: "200 V for large appliances", hz: 50, plugs: ["A", "B"],
+        kids: "In Tokyo the electricity swings 50 times a second.",
+        why: "Japan has two frequencies. The east, including Tokyo, uses 50 Hz." },
+  JPW: { name: "Japan (west)", volts: 100, high: "200 V for large appliances", hz: 60, plugs: ["A", "B"],
+        kids: "In Osaka it swings 60 times a second. Same country!",
+        why: "The west, including Osaka, uses 60 Hz. Power can cross between the two only through converter stations." },
+  KR: { name: "South Korea", volts: 220, high: "380 V three-phase", hz: 60, plugs: ["C", "F"],
+        kids: "Korea uses round pins.",
+        why: "A high voltage like Europe, but 60 Hz like the United States." },
+  CN: { name: "China", volts: 220, high: "380 V three-phase", hz: 50, plugs: ["A", "C", "I"],
+        kids: "Many sockets in China fit more than one shape of plug.",
+        why: "Socket shape does not tell you the voltage. A plug may fit and the voltage still be wrong for it." }
+};
+
+const GADGETS = {
+  charger: { name: "Phone charger", label: "100-240 V, 50/60 Hz", plug: "G", min: 100, max: 240, hz: [50, 60], kind: "any" },
+  dryer:   { name: "Hair dryer bought in the US", label: "120 V, 60 Hz", plug: "A", min: 110, max: 127, hz: [60], kind: "heater" },
+  kettle:  { name: "Kettle bought in Singapore", label: "220-240 V, 50-60 Hz", plug: "G", min: 220, max: 240, hz: [50, 60], kind: "heater" },
+  clock:   { name: "Plug-in clock bought in the US", label: "120 V, 60 Hz", plug: "A", min: 110, max: 127, hz: [60], kind: "clock" }
+};
+const FITS = { A: ["A", "B"], C: ["C", "F"], G: ["G"] };
+
+/* ---------- Draft lesson wording per zone ---------- */
+const LESSONS = {
+  kids: { ages: "8-11", minutes: 6, title: "Plugs around the world",
+    intro: "Cori has packed a bag for a big trip. But wait! Will Cori's gadgets work there?",
+    h: "Not every wall is the same",
+    body: ["Countries use different sockets. They also use different <strong>voltage</strong>. Voltage is how hard electricity pushes. We count it in <strong>volts</strong>.",
+           "The electricity in your wall also swings to and fro, very fast. How many times each second is called the <strong>frequency</strong>. We count it in <strong>hertz</strong>."],
+    box: ["danger", "Safety", "Never put anything into a socket. Ask a grown-up to check the plug and the label."],
+    ex: "Where shall Cori go?", plug: "Will it work there?",
+    end: "A plug adapter changes the shape of a plug. It does not change the push." },
+  students: { ages: "12-15", minutes: 9, title: "Volts and hertz around the world",
+    intro: "Your mission: pack for a world tour without cooking a single gadget.",
+    h: "Two numbers to check",
+    body: ["<strong>Voltage</strong> (V) is the push that drives current through a circuit. Homes get about 100 V to 240 V, depending on the country.",
+           "Mains electricity is <strong>alternating current</strong>: it changes direction again and again. <strong>Frequency</strong> (Hz) is how many full cycles happen each second: usually 50 or 60."],
+    box: ["", "Tip", "Read the label on the gadget. \"Input: 100-240 V, 50/60 Hz\" means it works in most places, though you may need a plug adapter."],
+    ex: "Explore the countries", plug: "Test your packing",
+    end: "An adapter changes only the shape. Changing the voltage needs a converter, and some gadgets should simply stay at home." },
+  pros: { ages: "16+", minutes: 14, title: "Nominal voltage and frequency: why grids differ",
+    intro: "Each grid is designed and operated around nominal values. Equipment is rated to match them.",
+    h: "Design values, not laws of nature",
+    body: ["Nominal voltage and frequency were fixed early in each system's history and are now set out in national standards and grid codes. Changing them would mean replacing a vast amount of equipment.",
+           "Japan is the well-known split: <strong>50 Hz</strong> in the east and <strong>60 Hz</strong> in the west, from generators bought from different suppliers in the 1890s. The two sides exchange power only through frequency converters of limited capacity."],
+    box: ["warn", "Careful", "This lesson is simplified. Permitted voltage and frequency ranges come from each country's standards and grid code."],
+    ex: "Compare supplies", plug: "Off-rating equipment",
+    end: "For a resistive load, power varies with the square of voltage. Motors and clocks tied to the mains change speed with frequency." }
+};
+
+const state = { page: "lesson", track: "students", width: "phone", country: "SG", gadget: "dryer", to: "SG" };
+const icon = '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const callout = (cls, title, text) => `<div class="callout ${cls}">${icon}<strong>${title}</strong><p>${text}</p></div>`;
+const notice = `<div class="notice" role="note">${icon}<span>Educational, not for design. Simplified and illustrative, using public sources only.</span></div>`;
+
+/* ---------- Drawings ---------- */
+function socket(type) {
+  const s = 'stroke="currentColor" stroke-width="6" stroke-linecap="round"';
+  const dot = (x, y, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`;
+  const line = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${s}/>`;
+  const shapes = {
+    A: line(28, 27, 28, 49) + line(52, 27, 52, 49),
+    B: line(28, 22, 28, 42) + line(52, 22, 52, 42) + dot(40, 58),
+    C: dot(27, 40) + dot(53, 40),
+    F: '<circle cx="40" cy="40" r="27" fill="none" stroke="currentColor" stroke-width="2"/>' + dot(28, 40) + dot(52, 40) + line(36, 14, 44, 14) + line(36, 66, 44, 66),
+    G: line(40, 18, 40, 30) + line(18, 52, 30, 52) + line(50, 52, 62, 52),
+    I: line(24, 24, 32, 38) + line(56, 24, 48, 38) + line(40, 50, 40, 62)
+  };
+  return `<figure><svg viewBox="0 0 80 80" role="img" aria-label="Type ${type} socket"><rect x="3" y="3" width="74" height="74" rx="14" fill="none" stroke="currentColor" stroke-width="3"/>${shapes[type]}</svg>Type ${type}</figure>`;
+}
+/* One tenth of a second of supply: 5 waves at 50 Hz, 6 at 60 Hz. Height follows voltage. */
+function wave(c) {
+  const amp = 36 * c.volts / 240, cycles = c.hz / 10;
+  let d = "";
+  for (let x = 0; x <= 300; x += 2) d += `${x ? "L" : "M"}${x + 10} ${(45 - amp * Math.sin(2 * Math.PI * cycles * x / 300)).toFixed(1)}`;
+  return `<svg class="wave" viewBox="0 0 320 90" role="img" aria-label="${cycles} waves in one tenth of a second"><line x1="10" y1="45" x2="310" y2="45" stroke="var(--muted)" stroke-width="1"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>`;
+}
+
+/* ---------- Activities ---------- */
+function explorer() {
+  const c = COUNTRIES[state.country], kids = state.track === "kids", pros = state.track === "pros";
+  return `<section class="activity" aria-label="Country explorer">
+    <h3>${LESSONS[state.track].ex}</h3>
+    <div class="chips" role="group" aria-label="Country">${Object.entries(COUNTRIES).map(([k, x]) => `<button class="chip" data-country="${k}" aria-pressed="${k === state.country}">${x.name}</button>`).join("")}</div>
+    <div class="stats" aria-live="polite">
+      <div class="statbox"><span>${kids ? "Push" : "Voltage"}</span><b>${c.volts} V</b><span>${kids ? c.volts + " volts" : pros ? c.high : "at a home socket"}</span></div>
+      <div class="statbox"><span>${kids ? "Swings each second" : "Frequency"}</span><b>${c.hz} Hz</b><span>${kids ? c.hz + " hertz" : "cycles per second"}</span></div>
+    </div>
+    <div class="sockets">${c.plugs.map(socket).join("")}</div>
+    ${wave(c)}
+    <span class="small">A picture of one tenth of a second: more waves means a higher frequency, taller waves mean more voltage. Illustrative.</span>
+    <p><strong>${kids ? "Did you know?" : "Why it matters"}</strong> ${kids ? c.kids : c.why}</p>
+  </section>`;
+}
+
+/* Works out what happens to a gadget somewhere else. Returns [level, heading, text] rows. */
+function checks(g, c) {
+  const fits = c.plugs.some(p => FITS[g.plug].includes(p));
+  const plug = fits ? ["", "Plug", "The plug fits the socket."]
+                    : ["warn", "Plug", "The plug does not fit. It needs a plug adapter."];
+  let volts = ["", "Voltage", `${c.volts} V is within what the label allows.`];
+  if (c.volts > g.max) volts = ["danger", "Voltage", `${c.volts} V is far too much. It can overheat, break or start a fire.`];
+  else if (c.volts < g.min) volts = ["warn", "Voltage", g.kind === "heater"
+    ? `${c.volts} V is too little. It heats weakly${c.volts < g.min / 1.5 ? ": about a quarter of its normal heat, or less" : ""}.`
+    : `${c.volts} V is lower than the label. It may not work properly.`];
+  let hz = ["", "Frequency", `${c.hz} Hz is fine.`];
+  if (!g.hz.includes(c.hz)) hz = g.kind === "clock"
+    ? ["warn", "Frequency", "This clock counts the waves. At 50 Hz it loses 10 minutes every hour."]
+    : ["", "Frequency", `The label says ${g.hz.join("/")} Hz. It matters much less than the voltage for this gadget.`];
+  return [plug, volts, hz];
+}
+
+function wrongPlug() {
+  const g = GADGETS[state.gadget], c = COUNTRIES[state.to];
+  const rows = checks(g, c);
+  const level = rows.some(r => r[0] === "danger") ? "danger" : rows[1][0] || rows[2][0] ? "warn" : "";
+  const verdict = level === "danger" ? ["Stop: do not plug it in", "An adapter would make it fit, but the voltage would still be wrong."]
+    : level === "warn" ? ["It will not work properly", "Leave it at home, or ask a grown-up about the right converter."]
+    : rows[0][0] ? ["Fine with a plug adapter", "The adapter changes only the shape." + (state.gadget === "kettle" ? " A kettle draws a lot of power, so the adapter must be rated for it." : "")]
+    : ["Good to go", "The plug fits and the label matches."];
+  const select = (key, list) => `<select data-set="${key}">${Object.entries(list).map(([k, x]) => `<option value="${k}" ${k === state[key] ? "selected" : ""}>${x.name}</option>`).join("")}</select>`;
+  return `<section class="activity" aria-label="Wrong plug">
+    <h3>${LESSONS[state.track].plug}</h3>
+    <label class="field">Gadget ${select("gadget", GADGETS)}</label>
+    <p class="small">Its label says: <strong>${g.label}</strong></p>
+    <label class="field">Take it to ${select("to", COUNTRIES)}</label>
+    <div aria-live="polite" style="display:grid;gap:14px">
+      <ul class="checks">${rows.map(([cls, title, text]) => `<li><span class="mark ${cls}" aria-hidden="true">${cls ? "!" : "✓"}</span><span><strong>${title}:</strong> ${text}</span></li>`).join("")}</ul>
+      ${callout(level, verdict[0], verdict[1])}
+    </div>
+    <p class="small">Never try this for real. Check labels with an adult.</p>
+  </section>`;
+}
+
+/* ---------- Pages ---------- */
+function frame(inner) {
+  const view = state.width === "projector" ? ' data-view="projector"' : "";
+  return `<div class="stage" data-track="${state.track}"${view}>
+    <header class="x-header"><img src="../../demo/public/brand/logo-mark.svg" alt="">Littlecore</header>
+    <div class="pg">${inner}</div>
+    <footer class="x-footer">Educational, not for design. About · Sources · Privacy · Terms · Disclaimer</footer></div>`;
+}
+function lesson() {
+  const l = LESSONS[state.track];
+  return frame(`<span class="label">Lesson 2 · ages ${l.ages} · ${l.minutes} min</span>
+    <h1>${l.title}</h1>
+    <div class="meta"><span class="draft-tag">Draft wording</span><span>Not yet reviewed</span></div>
+    ${notice}
+    <p>${l.intro}</p>
+    <h2>${l.h}</h2>
+    ${l.body.map(p => `<p>${p}</p>`).join("")}
+    ${callout(...l.box)}
+    ${explorer()}
+    ${wrongPlug()}
+    <h2>${state.track === "kids" ? "What did you find out?" : "Remember"}</h2>
+    <p>${l.end}</p>`);
+}
+function decide() {
+  return `<section class="panel">
+    <h2>What to approve</h2>
+    <ol>
+      <li><strong>The explorer:</strong> pick a country, see voltage, frequency, socket, a wave picture and one line on why it matters. Is anything missing or too much?</li>
+      <li><strong>The wrong-plug activity:</strong> four gadgets, then plug, voltage and frequency checked one by one. Are these the right gadgets?</li>
+      <li><strong>Lesson wording</strong> for each zone. Reply with changes in plain words, or send your own notes and I will reshape them.</li>
+    </ol>
+    <h2>Questions</h2>
+    <ul>
+      <li>This would be the <strong>second</strong> grids lesson in each zone, after the three drafts from milestone 05 that you have not reviewed yet. Is that order right?</li>
+      <li>Kids see numbers (230 V, 50 Hz) with the words "push" and "swings". Keep the numbers for ages 8-11?</li>
+      <li>The full version would cover Japan, South Korea, China, Taiwan, Singapore, Malaysia, Indonesia, Vietnam, the Philippines, Thailand, the UK and the US. Any others for comparison, such as Australia, India or a European country?</li>
+      <li>Pros history and Japan's converter stations: anything you would add or correct from your own knowledge? Public information only.</li>
+    </ul>
+    <h2>Accuracy</h2>
+    <p>The six countries here are sample values. Before anything goes live, every value gets a public source and a checked date. My planned starting point is the <a href="https://www.iec.ch/world-plugs">IEC World Plugs</a> pages, with national sources where they differ. Quiz questions (5-10 per zone) come after you approve the lessons.</p>
+  </section>`;
+}
+
+/* ---------- Rendering ---------- */
+const PAGES = { lesson, explorer: () => frame(notice + explorer()), plug: () => frame(notice + wrongPlug()), decide };
+function render() {
+  const out = document.getElementById("out");
+  out.className = state.width;
+  out.innerHTML = PAGES[state.page]();
+  document.querySelectorAll(".controls button").forEach(b => {
+    const [key, value] = Object.entries(b.dataset)[0];
+    b.setAttribute("aria-pressed", state[key] === value);
+  });
+  history.replaceState(null, "", `#${state.page}-${state.track}-${state.width}`);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("button[data-page], button[data-track], button[data-width], button[data-country]");
+  if (!el) return;
+  Object.assign(state, el.dataset);
+  render();
+  // Redrawing replaces the buttons, so put keyboard focus back on the one just used.
+  const [key, value] = Object.entries(el.dataset)[0];
+  document.querySelector(`button[data-${key}="${value}"]`)?.focus({ preventScroll: true });
+});
+document.addEventListener("change", e => {
+  const key = e.target.dataset.set;
+  if (!key) return;
+  state[key] = e.target.value;
+  render();
+  document.querySelector(`select[data-set="${key}"]`).focus({ preventScroll: true });
+});
+const [page, track, width] = location.hash.slice(1).split("-");
+if (PAGES[page]) Object.assign(state, { page, track: track || "students", width: width || "phone" });
+render();
+</script>
+</body>
+</html>
