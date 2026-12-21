@@ -52,7 +52,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/[track]/[
           )
         }
       >
-        <LessonBody blocks={lesson.blocks} />
+        <LessonBody blocks={lesson.blocks} track={lesson.track} />
         <LessonSources sources={lesson.sources} reviewed={lesson.reviewed} />
         <div className="lesson-pager" role="navigation" aria-label="Previous and next">
           {previous ? (

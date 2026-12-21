@@ -45,7 +45,7 @@ demo/
     styles/      fonts.css, tokens.css (brand), site.css (layout), lessons.css
   content/
     lessons/     one Markdown file per lesson, in kids/, students/ or pros/
-    data/        topics.json, sources.json (later: grid data, quiz questions)
+    data/        topics.json, sources.json , grids.json (countries), quizzes/
   public/        static assets (brand/, fonts/)
 ```
 

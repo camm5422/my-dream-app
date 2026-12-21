@@ -27,7 +27,7 @@ export type Lesson = {
   blocks: Block[];
 };
 
-export const topics: { id: string; title: string }[] = topicData.topics;
+export const topics: { id: string; title: string; hideWhenEmpty?: boolean }[] = topicData.topics;
 
 /**
  * Drafts show in local development and on Vercel preview links only.

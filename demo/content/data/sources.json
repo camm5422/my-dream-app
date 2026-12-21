@@ -62,6 +62,78 @@
           "usedIn": [],
           "note": "Inertia and sudden changes",
           "checked": "3 December 2026"
+        },
+        {
+          "id": "wiki-mains",
+          "publisher": "Wikipedia",
+          "title": "Mains electricity by country",
+          "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+          "usedIn": [],
+          "note": "Voltage, frequency and plug types by country",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-japan-grid",
+          "publisher": "Wikipedia",
+          "title": "Electricity sector in Japan",
+          "url": "https://en.wikipedia.org/wiki/Electricity_sector_in_Japan",
+          "usedIn": [],
+          "note": "Japan's two frequencies",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-droop",
+          "publisher": "Wikipedia",
+          "title": "Droop speed control",
+          "url": "https://en.wikipedia.org/wiki/Droop_speed_control",
+          "usedIn": [],
+          "note": "How generators share a change in load",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "neso-weather",
+          "publisher": "National Energy System Operator (Great Britain)",
+          "title": "Management of frequency during extreme weather (week commencing 22 June)",
+          "url": "https://www.neso.energy/news/management-frequency-during-extreme-weather-week-commencing-22-june",
+          "usedIn": [],
+          "note": "Frequency limits and automatic load shedding",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-motor-control",
+          "publisher": "Wikipedia",
+          "title": "Motor controller",
+          "url": "https://en.wikipedia.org/wiki/Motor_controller",
+          "usedIn": [],
+          "note": "Motor starting methods",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-soft-starter",
+          "publisher": "Wikipedia",
+          "title": "Motor soft starter",
+          "url": "https://en.wikipedia.org/wiki/Motor_soft_starter",
+          "usedIn": [],
+          "note": "Soft starting",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-vfd",
+          "publisher": "Wikipedia",
+          "title": "Variable-frequency drive",
+          "url": "https://en.wikipedia.org/wiki/Variable-frequency_drive",
+          "usedIn": [],
+          "note": "Starting with a drive",
+          "checked": "21 December 2026"
+        },
+        {
+          "id": "wiki-smr",
+          "publisher": "Wikipedia",
+          "title": "Small modular reactor",
+          "url": "https://en.wikipedia.org/wiki/Small_modular_reactor",
+          "usedIn": [],
+          "note": "Small reactors and passive safety",
+          "checked": "21 December 2026"
         }
       ]
     }

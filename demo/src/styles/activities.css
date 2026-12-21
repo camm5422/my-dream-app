@@ -1,0 +1,234 @@
+/* Grid activities and control room missions (milestone 07). Semantic tokens only. */
+
+.lesson .lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.lesson .lab h3 {
+  font-size: var(--text-lg);
+}
+.lab .hint,
+.maths .hint {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.lab .question {
+  font-weight: 700;
+}
+.lab .btn {
+  width: 100%;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choice {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.choice[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stats > div {
+  display: grid;
+  gap: 2px;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.stats b {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.stats span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.sockets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sockets figure {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.sockets svg {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+.sockets .plate {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.sockets .solid {
+  fill: currentColor;
+}
+.sockets .slot {
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.trace {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+}
+.trace text {
+  fill: var(--muted);
+  font: 12px var(--font-mono);
+}
+.trace .guide {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.trace .wave,
+.trace .line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+/* Draws the line from left to right. With reduced motion the animation is off and it just shows. */
+.trace .line {
+  stroke-dasharray: 1;
+  animation: draw-trace 2.5s linear;
+}
+@keyframes draw-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.town {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.town svg {
+  width: 100%;
+  height: auto;
+}
+.town .house {
+  fill: var(--card);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.town .window {
+  fill: var(--lc-sunshine);
+}
+.town .unlit .house {
+  fill: #26303a;
+}
+.town .unlit .window {
+  fill: #10161c;
+}
+.pick {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.pick select {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 8px 12px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.outcome {
+  display: grid;
+  gap: 14px;
+}
+.lesson ul.checks {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--info);
+  border-radius: 50%;
+  color: var(--info);
+  font-weight: 800;
+}
+.mark.warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.mark.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.maths {
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: 0 14px;
+}
+.maths summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  font-weight: 700;
+  cursor: pointer;
+}
+.maths summary::before {
+  content: "+";
+  font-family: var(--font-mono);
+}
+.maths[open] summary::before {
+  content: "-";
+}
+.maths > div {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+.equation {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Callout from "@/components/ui/Callout";
 import type { Block, Inline } from "@/lib/markdown";
+import type { Zone } from "@/lib/nav";
 import { activities } from "./activities";
 
 function renderInline(nodes: Inline[]) {
@@ -26,9 +27,9 @@ function renderInline(nodes: Inline[]) {
   });
 }
 
-function ActivitySlot({ name }: { name: string }) {
+function ActivitySlot({ name, track }: { name: string; track: Zone }) {
   const Activity = activities[name];
-  if (Activity) return <Activity />;
+  if (Activity) return <Activity track={track} />;
   return (
     <div className="activity-slot">
       <strong>Activity coming soon</strong>
@@ -37,7 +38,7 @@ function ActivitySlot({ name }: { name: string }) {
   );
 }
 
-function renderBlock(block: Block, key: number) {
+function renderBlock(block: Block, key: number, track: Zone) {
   switch (block.type) {
     case "heading": {
       const Heading = block.level === 2 ? "h2" : "h3";
@@ -62,11 +63,11 @@ function renderBlock(block: Block, key: number) {
         </Callout>
       );
     case "activity":
-      return <ActivitySlot key={key} name={block.name} />;
+      return <ActivitySlot key={key} name={block.name} track={track} />;
   }
 }
 
 /** The text of a lesson, using the shared design system for boxes and activities. */
-export default function LessonBody({ blocks }: { blocks: Block[] }) {
-  return <>{blocks.map(renderBlock)}</>;
+export default function LessonBody({ blocks, track }: { blocks: Block[]; track: Zone }) {
+  return <>{blocks.map((block, i) => renderBlock(block, i, track))}</>;
 }
