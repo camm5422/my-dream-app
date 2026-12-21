@@ -80,7 +80,7 @@ Each milestone: mockup first, your approval, then real code, then your confirmat
 | 04 | [Legal and safety pages](milestones/04-legal-and-safety-pages.md) | [x] | [x] | [x] | [x] |
 | 05 | [Content pipeline](milestones/05-content-pipeline.md) | [x] | [x] | [x] | [x] |
 | 06 | [Booking and payments](milestones/06-booking-and-payments.md) (pages live, payment not on yet) | [x] | [x] | [x] | [x] |
-| 07 | [Grids lesson](milestones/07-grids-lesson.md) | [x] | [x] | [x] | [ ] |
+| 07 | [Grids lesson](milestones/07-grids-lesson.md) | [x] | [x] | [x] | [x] |
 | 08 | [SMR basics lesson](milestones/08-smr-basics-lesson.md) | [ ] | [ ] | [ ] | [ ] |
 | 09 | [SMR simulator v1](milestones/09-smr-simulator-v1.md) | [ ] | [ ] | [ ] | [ ] |
 | 10 | [Quizzes and badges](milestones/10-quizzes-and-badges.md) | [ ] | [ ] | [ ] | [ ] |
