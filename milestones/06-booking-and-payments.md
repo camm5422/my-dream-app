@@ -11,11 +11,13 @@
 - [x] Mock country/currency selection and local payment method icons
 - [x] Link from `mockups/index.html`, commit and push
 
-Booking tool, open question (checked 11 December 2026): Calendly's [Stripe help page](https://calendly.com/help/calendly-stripe) lists only AUD, CAD, EUR, GBP and USD, with no PayNow, and payments need a paid plan. This clashes with S$ pricing. Suggested instead: Cal.com (its free plan includes Stripe payments; S$ and PayNow still to be tested). Waiting for the owner's choice.
+Booking tool, open question (checked 11 December 2026): Calendly's [Stripe help page](https://calendly.com/help/calendly-stripe) lists only AUD, CAD, EUR, GBP and USD, with no PayNow, and payments need a paid plan. This clashes with S$ pricing. Suggested instead: Cal.com (its free plan includes Stripe payments). **Decided: Cal.com.** Its code lists SGD and lets Stripe choose the payment methods; PayNow still needs a real test.
 
 ## Gate 1: Your review of the mockup
-- [ ] You approve the booking flow, session types and price display
-- [ ] You decide prices, durations, minimum numbers and cancellation rules
+- [x] You approve the booking flow, session types and price display
+- [x] You decide prices, durations, minimum numbers and cancellation rules (delegated to Claude: example prices adopted, full-refund policy unchanged)
+
+As built, differing from the mockup: the booking buttons open the Cal.com page (a framed version did not load in testing); there is no country picker or local-currency estimate (example exchange rates cannot go live); time, payment and confirmation screens are Cal.com's own.
 
 ## Phase B: Implementation (after Gate 1)
 - [ ] Choose booking tool (Cal.com or Calendly) and create the account
