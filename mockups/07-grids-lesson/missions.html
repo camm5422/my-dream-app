@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 Control room missions</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../../demo/src/styles/components.css">
+  <style>
+    /* ---------- Review controls (page chrome, not part of the site) ---------- */
+    body { background: #e9edf3; color: var(--lc-ink); }
+    .wrap { max-width: 1200px; }
+    .controls { display: grid; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #b9c2d3; }
+    .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctl-row b { font-size: var(--text-sm); min-width: 64px; }
+    .ctl-row button { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--lc-teal-deep); border-radius: 14px; background: #fff; color: var(--lc-teal-deep); font: inherit; font-weight: 700; cursor: pointer; }
+    .ctl-row button[aria-pressed="true"] { background: var(--lc-teal-deep); color: #fff; }
+    #out { margin: 16px 0 40px; }
+    #out.phone .stage { max-width: 390px; margin-inline: auto; }
+
+    /* ---------- Stage ---------- */
+    .stage { container-type: inline-size; container-name: stage; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--base-size); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(16, 34, 43, .25); }
+    .stage h1, .stage h2, .stage h3 { font-family: var(--font-head); font-weight: var(--head-weight); margin: 0; line-height: 1.2; }
+    .stage p { margin: 0; }
+    .x-header { background: var(--card); border-bottom: 4px solid var(--accent2); padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 64px; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; }
+    .x-header img { width: 40px; height: 40px; }
+    .x-footer { background: var(--card); border-top: 1px solid var(--muted); padding: 20px 16px; font-size: var(--text-sm); color: var(--muted); }
+    .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 16px 40px; max-width: 760px; margin: 0 auto; }
+    @container stage (min-width: 700px) { .pg { padding: 32px 32px 56px; } }
+    .pg h1 { font-size: var(--text-hero); }
+    .box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .box h3 { font-size: var(--text-lg); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    .q { font-weight: 700; }
+    .small { font-size: var(--text-sm); color: var(--muted); }
+    .btn.wide { width: 100%; }
+    .trace { width: 100%; height: auto; border: 2px solid var(--muted); border-radius: var(--radius); }
+    .trace text { fill: var(--muted); font: 12px var(--font-mono); }
+    .town { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .town svg { width: 100%; height: auto; }
+    details { border: 2px dashed var(--muted); border-radius: var(--radius); padding: 0 14px; }
+    summary { min-height: var(--tap-min); display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+    details > div { display: grid; gap: 8px; padding-bottom: 14px; }
+    .eq { font-family: var(--font-mono); font-size: .85rem; background: var(--bg); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+    .route { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .route li { border: 2px solid var(--border); background: var(--card); border-radius: var(--radius); padding: 10px 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .route li.now { border-color: var(--accent); }
+    .route span:last-child { font-size: var(--text-sm); color: var(--muted); text-align: right; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Milestone 07 mockup, round 2</p>
+    <h1>Control room missions</h1>
+    <p class="mock-note">Two sample missions: one for Students, one for Pros. All numbers belong to a made-up town grid and the physics is simplified. Nothing here is checked or reviewed yet. <a href="index.html">Back to the first mockup</a> (Kids and the basics).</p>
+    <section class="controls" aria-label="Review controls">
+      <div class="ctl-row" role="group" aria-label="Mission">
+        <b>Mission</b>
+        <button data-zone="students">Students: frequency and droop</button>
+        <button data-zone="pros">Pros: motor starting</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Width">
+        <b>View</b>
+        <button data-width="phone">Phone</button>
+        <button data-width="desktop">Desktop</button>
+        <button data-width="projector">Projector</button>
+      </div>
+    </section>
+    <div id="out"></div>
+  </main>
+
+<script>
+/* ===================== The physics (simplified, made-up town grid) ===================== */
+
+/* Students: one wind farm trips. Frequency follows the swing equation; gas and hydro governors answer with droop. */
+const F0 = 50, STORE = 3600 /* MW·s of spinning energy */, LOAD = 650, LOSS = 100, GAS = 300, HYDRO = 200, HYDRO_SPARE = 40, SHED = 65;
+function simFrequency({ spare, gasDroop, hydroDroop }) {
+  const dt = 0.02, points = [];
+  let df = 0, gas = 0, hydro = 0, shed = 0, stages = 0, low = F0, black = false;
+  for (let i = 0; i <= 3000; i++) {
+    const t = i * dt, f = F0 + df;
+    if (i % 10 === 0) points.push([t, black ? 47.5 : f]);
+    if (black || t < 2) continue;
+    const want = (droop, rating) => Math.max(0, -df / F0 / (droop / 100) * rating);
+    gas += (Math.min(spare, want(gasDroop, GAS)) - gas) * dt / 2;
+    hydro += (Math.min(HYDRO_SPARE, want(hydroDroop, HYDRO)) - hydro) * dt / 4;
+    const imbalance = -LOSS + gas + hydro + shed - 1.5 * LOAD * df / F0;
+    df += F0 / (2 * STORE) * imbalance * dt;
+    low = Math.min(low, F0 + df);
+    if (stages === 0 && F0 + df < 48.8) { stages = 1; shed += SHED; }
+    if (stages === 1 && F0 + df < 48.4) { stages = 2; shed += SHED; }
+    if (F0 + df < 47.5) black = true;
+  }
+  return { points, low, stages, black, gas, hydro, end: points[points.length - 1][1] };
+}
+
+/* Pros: a big motor starts. Dip is set by starting power against the grid's fault level; torque falls with voltage squared. */
+const METHODS = {
+  dol:  { name: "Direct-on-line", cost: 1, k: 6,   torque: 1.5,  note: "Switch it straight on." },
+  sd:   { name: "Star-delta",     cost: 2, k: 2,   torque: 0.5,  spike: 3.5, note: "Start in star, switch to delta." },
+  soft: { name: "Soft starter",   cost: 3, k: 2.5, torque: 0.26, note: "Electronics ramp the voltage up." },
+  vsd:  { name: "Variable speed drive", cost: 4, k: 1.2, torque: 1.5, note: "Ramps the frequency too." }
+};
+const LEVELS = {
+  1: { name: "Level 1", mw: 2, load: "pump",     fault: 250, grid: "connected to the national grid (strong)" },
+  2: { name: "Level 2", mw: 5, load: "pump",     fault: 60,  grid: "islanded: only your SMR and a small gas turbine (weak)" },
+  3: { name: "Level 3", mw: 5, load: "conveyor", fault: 60,  grid: "islanded: only your SMR and a small gas turbine (weak)" }
+};
+const NEED = { pump: 0.15, conveyor: 0.9 }; /* torque needed to get moving, as a share of rated torque */
+function simStart(level, method) {
+  const l = LEVELS[level], m = METHODS[method];
+  const motor = l.mw / 0.8, start = m.k * motor, dip = start / (l.fault + start);
+  const spike = m.spike ? m.spike * motor / (l.fault + m.spike * motor) : 0;
+  const torque = m.torque * (1 - dip) ** 2, stalls = torque <= NEED[l.load];
+  const worst = Math.max(dip, spike);
+  const run = stalls ? 7 : ({ dol: 2.5, sd: 5, soft: 6, vsd: 6 })[method];
+  const points = [];
+  for (let i = 0; i <= 500; i++) {
+    const t = i / 50; let v = 1;
+    if (t >= 1 && t < 1 + run) {
+      v = 1 - dip * (method === "vsd" || method === "soft" ? Math.min(1, (t - 1) / 1.2) : 1 - 0.25 * (t - 1) / run);
+      if (spike && t > 1 + run * 0.7 && t < 1 + run * 0.7 + 0.25) v = 1 - spike;
+    } else if (t >= 1 + run) v = 0.99;
+    points.push([t, v * 100]);
+  }
+  return { l, m, motor, start, dip, spike, worst, torque, stalls, points };
+}
+const startPassed = r => !r.stalls && r.worst <= 0.22;
+const cheapest = level => Object.keys(METHODS).find(k => startPassed(simStart(level, k)));
+
+/* ===================== The page ===================== */
+const state = { zone: "students", width: "phone", spare: 20, gasDroop: 12, hydroDroop: 8, level: 2, method: "dol", ran: "" };
+let frame_ = 0;
+
+const icon = '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const callout = (cls, title, text) => `<div class="callout ${cls}">${icon}<strong>${title}</strong><p>${text}</p></div>`;
+const notice = `<div class="notice" role="note">${icon}<span>Educational, not for design. A made-up grid with simplified physics. Real settings come from each grid's code.</span></div>`;
+const chips = (key, options) => `<div class="chips" role="group">${options.map(([v, label]) => `<button class="chip" data-set="${key}" data-value="${v}" aria-pressed="${String(state[key]) === String(v)}">${label}</button>`).join("")}</div>`;
+
+function town(dark) {
+  const house = lit => `<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 16 20 4l16 12v18H4z" fill="${lit ? "var(--card)" : "#26303a"}" stroke="currentColor" stroke-width="2.5"/><rect x="15" y="20" width="10" height="9" fill="${lit ? "#ffc531" : "#10161c"}"/></svg>`;
+  return `<div class="town" role="img" aria-label="${dark === 0 ? "All ten streets have power" : dark + " of ten streets have no power"}">${Array.from({ length: 10 }, (_, i) => house(i < 10 - dark)).join("")}</div>`;
+}
+
+/* A line chart drawn left to right. lines: [value, label] guide lines. */
+function trace(points, min, max, lines, unit, seconds, label) {
+  const x = t => 44 + t / seconds * 268, y = v => 10 + (max - Math.max(min, Math.min(max, v))) / (max - min) * 130;
+  const path = points.map(([t, v], i) => `${i ? "L" : "M"}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  return `<svg class="trace" viewBox="0 0 320 162" role="img" aria-label="${label}">
+    ${lines.map(([v, name]) => `<line x1="44" y1="${y(v)}" x2="312" y2="${y(v)}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="4" y="${y(v) + 4}">${v}</text><text x="310" y="${y(v) - 6}" text-anchor="end">${name}</text>`).join("")}
+    <clipPath id="draw"><rect id="drawbox" x="0" y="0" width="320" height="162"/></clipPath>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="3" clip-path="url(#draw)"/>
+    <text x="44" y="156">0 s</text><text x="312" y="156" text-anchor="end">${seconds} s</text><text x="178" y="156" text-anchor="middle">${unit}</text></svg>`;
+}
+
+function route(names) {
+  return `<ol class="route">${names.map(([name, topic], i) => `<li class="${i === 0 ? "now" : ""}"><span><strong>${i + 1}. ${name}</strong></span><span>${topic}${i === 0 ? "" : "<br>next round"}</span></li>`).join("")}</ol>`;
+}
+
+function students() {
+  const r = state.ran ? simFrequency(state) : null;
+  let result = `<p class="small">Set the three controls, then run the event.</p>${town(0)}`;
+  if (r) {
+    const dark = r.black ? 10 : r.stages;
+    const verdict = r.black ? ["danger", "Blackout", "Frequency fell so far that the power stations disconnected to protect themselves. The whole town is dark. Try again."]
+      : r.stages ? ["warn", r.stages === 1 ? "One street went dark" : "Two streets went dark", "The grid switched off some customers on purpose to stop the fall. That is called load shedding. It saved the rest of the town. Try again."]
+      : ["", "Lights stayed on", state.spare > 60 ? "Well done. Spare power costs money every hour. Can you do it with less?" : "Excellent: lights on with less spare power, so less money burned."];
+    result = `${trace(r.points, 47.5, 50.2, [[50, "normal"], [48.8, "streets switch off"]], "Frequency (Hz)", 60, `Frequency falls to ${r.low.toFixed(2)} hertz`)}
+      <p class="small">Lowest point: <strong>${r.low.toFixed(2)} Hz</strong>. Gas added ${r.gas.toFixed(0)} MW, hydro added ${r.hydro.toFixed(0)} MW.</p>
+      ${town(dark)}${callout(...verdict)}
+      <p><strong>What just happened?</strong> When the wind farm tripped, the town was using more than was being made. The missing energy came out of the spinning generators, including your SMR's, so they slowed down and frequency fell. Gas and hydro noticed the slower speed and opened up. Droop decides how hard each one pushes, and spare power decides how far it can go.</p>
+      <p>Frequency settles a little below 50 Hz. Bringing it back to 50 is a second, slower job for the operator.</p>`;
+  }
+  const perTenth = d => (0.1 / F0 / (d / 100) * GAS).toFixed(0);
+  return `<span class="label">Mission 1 of 4 · ages 12-15 · 10 min</span>
+    <h1>Hold the frequency</h1>
+    ${notice}
+    <p>You run the grid for a town using <strong>650 MW</strong>. It is fed by your <strong>small modular reactor</strong> (300 MW, running flat out), a gas station, a hydro station and a wind farm sending <strong>100 MW</strong>.</p>
+    <p>A storm is coming and the wind farm may disconnect without warning. Get ready.</p>
+    <div class="box">
+      <h3>Your control desk</h3>
+      <p class="q">Spare power held ready on the gas station</p>
+      ${chips("spare", [[20, "20 MW (cheap)"], [60, "60 MW"], [110, "110 MW (costly)"]])}
+      <p class="q">Gas droop</p>
+      ${chips("gasDroop", [[4, "4% (strong push)"], [8, "8%"], [12, "12% (gentle)"]])}
+      <p class="q">Hydro droop <span class="small">(40 MW spare, slower to respond)</span></p>
+      ${chips("hydroDroop", [[4, "4%"], [8, "8%"], [12, "12%"]])}
+      <button class="btn wide" data-run>Trip the wind farm</button>
+    </div>
+    <div class="box" aria-live="polite">${result}</div>
+    <details><summary>Show me the maths</summary><div>
+      <p><strong>Droop</strong> is how far frequency must change to move a generator from no output to full output, as a percentage.</p>
+      <p class="eq">extra power = (frequency drop ÷ 50) ÷ droop × rating</p>
+      <p>Your gas station at ${state.gasDroop}% adds about <strong>${perTenth(state.gasDroop)} MW for every 0.1 Hz</strong> of drop, until its spare power runs out.</p>
+      <p>How fast frequency starts to fall depends on the energy stored in spinning machines:</p>
+      <p class="eq">Hz per second = 50 × lost power ÷ (2 × stored energy) = 50 × 100 ÷ (2 × 3600) = 0.69</p>
+      <p class="small">Less spinning energy means a faster fall and less time to respond.</p>
+    </div></details>
+    <div class="box"><h3>SMR corner</h3><p>Your reactor held steady output, but its heavy spinning turbine and generator slowed the fall. Some reactors are also run to follow frequency. That is a design and licensing choice.</p></div>
+    <h3>Your missions</h3>
+    ${route([["Hold the frequency", "frequency and droop"], ["Ride it out", "fault ride-through"], ["Keep the voltage up", "voltage and reactive power"], ["When the lights spread", "inertia and blackouts"]])}`;
+}
+
+function pros() {
+  const l = LEVELS[state.level], r = state.ran ? simStart(state.level, state.method) : null;
+  let result = `<p class="small">Choose how to start the motor, then press start.</p>${town(0)}`;
+  if (r) {
+    const pct = Math.round(r.worst * 100), out = r.worst > 0.22;
+    let verdict;
+    if (r.stalls && out) verdict = ["danger", "Stalled, and the lights went out", `The voltage dipped ${pct}%, so the motor could not even get moving, and the dip went past this town's limit. Try again.`];
+    else if (r.stalls) verdict = ["danger", "Motor stalled", `This ${l.load} needs a big push to start. At reduced current the motor cannot give it, so it sits drawing current until protection trips it. Try again.`];
+    else if (out) verdict = ["danger", "Lights went out", `The motor would start, but the voltage dipped ${pct}%, past this town's 22% limit. Sensitive equipment tripped across town. Try again.`];
+    else {
+      const best = cheapest(state.level) === state.method;
+      verdict = [r.worst > 0.08 ? "warn" : "", r.worst > 0.08 ? "Started, lights flickered" : "Clean start", `Worst dip ${pct}%. ${best ? "And it is the cheapest method that works here." : "It works, but a cheaper method would also do. Can you find it?"}`];
+    }
+    const extra = state.method === "sd" && !r.stalls ? " Notice the sharp second dip: that is the switch from star to delta."
+      : state.method === "vsd" ? " The drive costs the most and adds harmonic distortion, which may need filtering." : "";
+    result = `${trace(r.points, 40, 105, [[100, "normal"], [78, "town limit"]], "Voltage (%)", 10, `Worst voltage dip ${pct} percent`)}
+      <p class="small">Starting draw: <strong>${r.start.toFixed(0)} MVA</strong> against a grid strength of ${r.l.fault} MVA.</p>
+      ${town(out ? (r.worst > 0.3 ? 6 : 3) : 0)}${callout(...verdict)}
+      <p><strong>What just happened?</strong> A motor standing still looks almost like a short circuit to the grid. The more current it pulls through a weak grid, the further the voltage sags for everyone. But the motor's turning force falls with the <em>square</em> of the voltage, so a deep dip can stop the very motor that caused it.${extra}</p>`;
+  }
+  const m = METHODS[state.method], s = simStart(state.level, state.method);
+  return `<span class="label">Mission 1 of 4 · ages 16+ · 15 min</span>
+    <h1>Start the big pump</h1>
+    ${notice}
+    <p>The town's water works wants to start a large motor. You are on shift. Get it running <strong>without blacking out the town</strong>, using the <strong>cheapest</strong> method that works.</p>
+    <div class="box">
+      <h3>The situation</h3>
+      ${chips("level", [[1, "Level 1"], [2, "Level 2"], [3, "Level 3"]])}
+      <p><strong>${l.mw} MW motor driving a ${l.load === "pump" ? "water pump (easy to get moving)" : "loaded conveyor (heavy to get moving)"}.</strong> Your grid is ${l.grid}.</p>
+      <p class="q">Starting method <span class="small">(cheapest first)</span></p>
+      ${chips("method", Object.entries(METHODS).map(([k, x]) => [k, x.name]))}
+      <p class="small">${m.note}</p>
+      <button class="btn wide" data-run>Start the motor</button>
+    </div>
+    <div class="box" aria-live="polite">${result}</div>
+    <details><summary>Show me the maths</summary><div>
+      <p>Motor rating and starting draw:</p>
+      <p class="eq">rating = ${l.mw} MW ÷ 0.8 (efficiency × power factor) = ${s.motor.toFixed(1)} MVA<br>starting draw = ${m.k} × rating = ${s.start.toFixed(1)} MVA</p>
+      <p>A quick estimate of the dip, using the grid's fault level (its "strength"):</p>
+      <p class="eq">dip ≈ draw ÷ (fault level + draw) = ${s.start.toFixed(1)} ÷ (${l.fault} + ${s.start.toFixed(1)}) = ${(s.dip * 100).toFixed(0)}%</p>
+      <p class="eq">starting torque ≈ ${m.torque} × (${(1 - s.dip).toFixed(2)})² = ${s.torque.toFixed(2)} × rated. This load needs more than ${NEED[l.load]}.</p>
+      <p class="small">A first estimate only. A real study models cables, transformers, generator voltage regulators and the motor itself.</p>
+    </div></details>
+    <div class="box"><h3>SMR corner</h3><p>Your reactor's own pumps and controls share this grid. They see the same dip you just made. That is why plants have rules about what may be started when, and why some newer designs rely on passive safety systems that need no outside power for a period.</p></div>
+    <h3>Your missions</h3>
+    ${route([["Start the big pump", "motor starting"], ["Find the fault", "faults and protection"], ["The grid with nothing spinning", "inverter-based grids"], ["Restart from black", "stability and black start"]])}`;
+}
+
+/* ===================== Rendering ===================== */
+function render() {
+  cancelAnimationFrame(frame_);
+  const out = document.getElementById("out");
+  const view = state.width === "projector" ? ' data-view="projector"' : "";
+  out.className = state.width;
+  const open = out.querySelector("details")?.open;
+  out.innerHTML = `<div class="stage" data-track="${state.zone}"${view}>
+    <header class="x-header"><img src="../../demo/public/brand/logo-mark.svg" alt="">Littlecore</header>
+    <div class="pg">${state.zone === "students" ? students() : pros()}</div>
+    <footer class="x-footer">Educational, not for design. About · Sources · Privacy · Terms · Disclaimer</footer></div>`;
+  if (open) out.querySelector("details").open = true;
+  document.querySelectorAll(".controls button").forEach(b => {
+    const [key, value] = Object.entries(b.dataset)[0];
+    b.setAttribute("aria-pressed", state[key] === value);
+  });
+  history.replaceState(null, "", `#${state.zone}-${state.width}`);
+}
+function animate() {
+  const box = document.getElementById("drawbox");
+  if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const begin = performance.now();
+  box.setAttribute("width", 44);
+  const step = now => {
+    const share = Math.min(1, (now - begin) / 2500);
+    box.setAttribute("width", 44 + 276 * share);
+    if (share < 1) frame_ = requestAnimationFrame(step);
+  };
+  frame_ = requestAnimationFrame(step);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  let focus;
+  if (el.dataset.zone || el.dataset.width) { Object.assign(state, el.dataset); state.ran = el.dataset.zone ? "" : state.ran; focus = el.dataset.zone ? `[data-zone="${el.dataset.zone}"]` : `[data-width="${el.dataset.width}"]`; }
+  else if (el.dataset.set) { const v = el.dataset.value; state[el.dataset.set] = isNaN(v) ? v : Number(v); state.ran = ""; focus = `[data-set="${el.dataset.set}"][data-value="${v}"]`; }
+  else if ("run" in el.dataset) { state.ran = "yes"; focus = "[data-run]"; }
+  else return;
+  render();
+  document.querySelector(focus)?.focus({ preventScroll: true });
+  if ("run" in el.dataset) { animate(); document.querySelector(".box[aria-live]").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+});
+const [zone, width] = location.hash.slice(1).split("-");
+if (zone === "students" || zone === "pros") Object.assign(state, { zone, width: width || "phone" });
+render();
+</script>
+</body>
+</html>
