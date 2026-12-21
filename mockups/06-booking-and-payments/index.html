@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 Booking and payments</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../../demo/src/styles/components.css">
+  <style>
+    /* ---------- Review controls (page chrome, not part of the site) ---------- */
+    body { background: #e9edf3; color: var(--lc-ink); }
+    .wrap { max-width: 1200px; }
+    .controls { position: sticky; top: 0; z-index: 30; background: #e9edf3; padding: 8px 0; display: grid; gap: 8px; border-bottom: 1px solid #b9c2d3; }
+    .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctl-row b { font-size: var(--text-sm); min-width: 56px; }
+    .ctl-row button { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--lc-teal-deep); border-radius: 14px; background: #fff; color: var(--lc-teal-deep); font: inherit; font-weight: 700; cursor: pointer; }
+    .ctl-row button[aria-pressed="true"] { background: var(--lc-teal-deep); color: #fff; }
+    #out { margin: 16px 0 40px; }
+    #out.phone .stage { max-width: 390px; margin-inline: auto; }
+
+    /* ---------- Stage: one copy of a site page ---------- */
+    .stage { container-type: inline-size; container-name: stage; background: var(--bg); color: var(--text); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(16, 34, 43, .25); }
+    .stage h1, .stage h2, .stage h3 { font-family: var(--font-head); margin: 0; line-height: 1.2; }
+    .stage p { margin: 0; }
+    .stage a:not(.btn) { color: var(--accent); }
+    .x-header { background: var(--card); border-bottom: 4px solid var(--accent2); padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 64px; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; }
+    .x-header img { width: 40px; height: 40px; }
+    .x-footer { background: var(--card); border-top: 1px solid var(--muted); padding: 20px 16px; font-size: var(--text-sm); color: var(--muted); }
+    .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 16px 40px; max-width: 820px; margin: 0 auto; }
+    @container stage (min-width: 700px) { .pg { padding: 32px 32px 56px; } }
+    .pg h1 { font-size: var(--text-hero); }
+    .pg h2 { font-size: var(--text-xl); margin-top: 8px; }
+    .pg h3 { font-size: var(--text-lg); }
+    .pg ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+    .grid { display: grid; gap: 14px; }
+    @container stage (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .price { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+    .price small { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+    .approx { font-size: var(--text-sm); color: var(--muted); }
+    .example { border: 2px dashed #b78a00; background: #fff3b0; color: #5a4300; border-radius: 6px; padding: 1px 8px; font-weight: 800; font-size: .75rem; white-space: nowrap; }
+    .pg ul.steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); font-weight: 700; }
+    .steps li { flex: 1; border-top: 6px solid #cfd6e4; padding-top: 4px; color: var(--muted); }
+    .steps li.on { border-color: var(--accent); color: var(--text); }
+    label.field { display: grid; gap: 4px; font-weight: 700; }
+    label.field span small { font-weight: 600; color: var(--muted); }
+    .stage input[type=text], .stage input[type=email], .stage input[type=number], .stage select, .stage textarea { width: 100%; min-height: var(--tap-min); padding: 8px 12px; border: 2px solid var(--muted); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+    .stage textarea { min-height: 96px; }
+    label.check { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; min-height: var(--tap-min); padding: 6px 0; }
+    label.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+    .embed { border: 3px dashed var(--muted); border-radius: var(--radius); padding: 16px; display: grid; gap: 12px; }
+    .embed > .label { text-align: center; }
+    .days, .slots { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+    @container stage (min-width: 640px) { .days { grid-template-columns: repeat(6, 1fr); } .slots { grid-template-columns: repeat(4, 1fr); } }
+    .pick { min-height: var(--tap-min); border: 2px solid var(--accent); border-radius: 12px; background: var(--card); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .pick[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    .summary { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+    .summary dt { color: var(--muted); }
+    .summary dd { margin: 0; font-weight: 700; text-align: right; }
+    .methods { display: grid; gap: 8px; }
+    .method { display: flex; align-items: center; gap: 12px; min-height: var(--tap-min); padding: 8px 14px; border: 2px solid var(--muted); border-radius: 14px; background: var(--card); font-weight: 700; }
+    .method input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+    .method i { font-style: normal; font-family: var(--font-mono); font-size: .75rem; min-width: 44px; text-align: center; border: 2px solid var(--text); border-radius: 6px; padding: 2px 4px; }
+    .method small { margin-left: auto; font-weight: 600; color: var(--muted); text-align: right; }
+    .btn.wide { width: 100%; }
+    .card[hidden] { display: none; }
+
+    /* ---------- Sample invoice ---------- */
+    .invoice { background: #fff; color: #151515; border: 1px solid #c8cfdd; border-radius: 6px; padding: 20px; display: grid; gap: 14px; font-size: var(--text-sm); }
+    .invoice table { width: 100%; border-collapse: collapse; }
+    .invoice th, .invoice td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #d5dbe8; vertical-align: top; }
+    .invoice td:last-child, .invoice th:last-child { text-align: right; white-space: nowrap; }
+    .invoice .parties { display: grid; gap: 12px; }
+    @container stage (min-width: 560px) { .invoice .parties { grid-template-columns: 1fr 1fr; } }
+
+    /* ---------- Review-only panels ---------- */
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(16, 34, 43, .15); }
+    .panel h2 { margin-top: 8px; font-family: var(--font-head); }
+    .scroll { overflow-x: auto; }
+    .panel table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: var(--text-sm); }
+    .panel th, .panel td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d5dbe8; vertical-align: top; }
+    .panel li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Milestone 06 mockup</p>
+    <h1>Booking and payments</h1>
+    <p class="mock-note">Fake data. Every price, time and exchange rate is an example. Nothing is sent, booked or charged. Start at "1 Sessions" and tap through, then read "For you to decide".</p>
+
+    <section class="controls" aria-label="Review controls">
+      <div class="ctl-row" role="group" aria-label="Booking flow">
+        <b>Book</b>
+        <button data-page="sessions">1 Sessions</button>
+        <button data-page="time">2 Time</button>
+        <button data-page="pay">3 Pay</button>
+        <button data-page="done">4 Confirmed</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Schools and review">
+        <b>More</b>
+        <button data-page="enquiry">School enquiry</button>
+        <button data-page="invoice">Invoice</button>
+        <button data-page="decide">For you to decide</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Width">
+        <b>View</b>
+        <button data-width="phone">Phone</button>
+        <button data-width="desktop">Desktop</button>
+      </div>
+    </section>
+
+    <div id="out"></div>
+  </main>
+
+<script>
+/* ---------- Fake data ---------- */
+const SESSIONS = {
+  one:      { name: "One-to-one session", who: "1 learner, ages 8-18 or early career", where: "Online", mins: 45, price: 60,  per: "per session" },
+  group:    { name: "Small group",        who: "2 to 6 learners",                      where: "Online", mins: 60, price: 150, per: "per group" },
+  workshop: { name: "Online workshop",    who: "7 to 30 learners, one shared screen or many", where: "Online", mins: 90, price: 320, per: "per workshop" },
+  school:   { name: "School visit",       who: "A class of up to 30",                  where: "In person, Singapore", mins: 180, price: 600, per: "from, per visit" }
+};
+/* rate = example units of local currency for S$1. Payment is always in S$. */
+const COUNTRIES = {
+  SG: { name: "Singapore",      cur: "SGD", rate: 1,     tz: "Singapore (GMT+8)",     extra: [["PN", "PayNow"], ["GP", "GrabPay"]] },
+  MY: { name: "Malaysia",       cur: "MYR", rate: 3.3,   tz: "Kuala Lumpur (GMT+8)",  extra: [] },
+  ID: { name: "Indonesia",      cur: "IDR", rate: 12000, tz: "Jakarta (GMT+7)",       extra: [] },
+  TH: { name: "Thailand",       cur: "THB", rate: 26,    tz: "Bangkok (GMT+7)",       extra: [] },
+  VN: { name: "Vietnam",        cur: "VND", rate: 19000, tz: "Ho Chi Minh (GMT+7)",   extra: [] },
+  PH: { name: "Philippines",    cur: "PHP", rate: 43,    tz: "Manila (GMT+8)",        extra: [] },
+  JP: { name: "Japan",          cur: "JPY", rate: 115,   tz: "Tokyo (GMT+9)",         extra: [] },
+  KR: { name: "South Korea",    cur: "KRW", rate: 1050,  tz: "Seoul (GMT+9)",         extra: [] },
+  CN: { name: "China",          cur: "CNY", rate: 5.4,   tz: "Shanghai (GMT+8)",      extra: [["AP", "Alipay"], ["WX", "WeChat Pay"]] },
+  TW: { name: "Taiwan",         cur: "TWD", rate: 24,    tz: "Taipei (GMT+8)",        extra: [] },
+  GB: { name: "United Kingdom", cur: "GBP", rate: 0.58,  tz: "London (GMT+0)",        extra: [] },
+  US: { name: "United States",  cur: "USD", rate: 0.76,  tz: "New York (GMT-5)",      extra: [] }
+};
+const DAYS = ["Mon 11 Jan", "Tue 12 Jan", "Thu 14 Jan", "Sat 16 Jan", "Mon 18 Jan", "Sat 23 Jan"];
+const SLOTS = ["09:00", "10:30", "16:00", "19:30"];
+
+const state = { page: "sessions", width: "phone", session: "one", country: "SG", day: DAYS[3], slot: "10:30", sent: "" };
+
+const sgd = n => "S$" + n.toLocaleString("en-SG");
+function approx(n) {
+  const c = COUNTRIES[state.country];
+  if (c.cur === "SGD") return "";
+  const v = Number((n * c.rate).toPrecision(2));
+  return `<span class="approx">about ${c.cur} ${v.toLocaleString("en-US")} (example rate)</span>`;
+}
+const countrySelect = (hint = "Shows a local estimate and payment choices") => `<label class="field"><span>Where are you? <small>${hint}</small></span>
+  <select data-set="country">${Object.entries(COUNTRIES).map(([k, c]) => `<option value="${k}" ${k === state.country ? "selected" : ""}>${c.name}</option>`).join("")}</select></label>`;
+const steps = n => `<ul class="steps" aria-label="Booking steps">${["Session", "Time", "Pay", "Done"].map((s, i) => `<li class="${i < n ? "on" : ""}">${s}</li>`).join("")}</ul>`;
+const icon = '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const callout = (title, text, cls = "") => `<div class="callout ${cls}">${icon}<strong>${title}</strong><p>${text}</p></div>`;
+const cancelNote = () => callout("Free cancellation", 'Cancel any time before the session for a full refund. Miss it and you are still refunded in full. <a href="#">Full terms</a>');
+
+function frame(inner) {
+  return `<div class="stage">
+    <header class="x-header"><img src="../../demo/public/brand/logo-mark.svg" alt="">Littlecore</header>
+    <div class="pg">${inner}</div>
+    <footer class="x-footer">Educational, not for design. About · Sources · Privacy · Terms · Disclaimer</footer></div>`;
+}
+
+/* ---------- Pages ---------- */
+function sessions() {
+  const cards = Object.entries(SESSIONS).map(([k, s]) => `<article class="card">
+      <span class="pill">${s.where}</span>
+      <h3>${s.name}</h3>
+      <p>${s.who} · ${s.mins >= 180 ? "half day" : s.mins + " minutes"}</p>
+      <p class="price">${sgd(s.price)} <small>${s.per}</small></p>
+      <p>${approx(s.price)} <span class="example">Example price</span></p>
+      ${k === "school"
+        ? `<button class="btn secondary" data-page="enquiry">Send an enquiry</button>`
+        : `<button class="btn" data-page="time" data-session="${k}">Choose a time</button>`}
+    </article>`).join("");
+  return frame(`<h1>Book a session</h1>
+    <p>Live sessions on electricity, grids and small modular reactors, with a senior electrical engineer. The lessons on this site stay free.</p>
+    ${callout("Booking is for grown-ups", "A parent, guardian or teacher makes the booking, and one of them stays for the whole session with children.", "warn")}
+    ${countrySelect()}
+    <div class="grid">${cards}</div>
+    <p class="approx">Prices are in Singapore dollars (S$) and you are charged in S$. Local amounts are estimates; your bank sets the real rate.</p>
+    ${cancelNote()}
+    <h2>Schools and groups</h2>
+    <p>Need an invoice, a different group size or an in-person visit?</p>
+    <button class="btn secondary" data-page="enquiry">School or group enquiry</button>`);
+}
+
+/* The school visit is enquiry-only, so the online flow falls back to one-to-one. */
+const chosen = () => SESSIONS[state.session === "school" ? "one" : state.session];
+
+function time() {
+  const s = chosen(), c = COUNTRIES[state.country];
+  return frame(`${steps(2)}
+    <h1>Choose a time</h1>
+    <p><b>${s.name}</b> · ${s.mins} minutes · ${sgd(s.price)} <a href="#" data-page="sessions">Change</a></p>
+    <div class="embed">
+      <span class="label">Calendar from the booking tool goes here</span>
+      <p><b>January 2027</b> · times shown for <b>${c.tz}</b></p>
+      ${countrySelect("Sets the time zone")}
+      <div class="days" role="group" aria-label="Day">${DAYS.map(d => `<button class="pick" data-day="${d}" aria-pressed="${d === state.day}">${d}</button>`).join("")}</div>
+      <div class="slots" role="group" aria-label="Start time">${SLOTS.map(t => `<button class="pick" data-slot="${t}" aria-pressed="${t === state.slot}">${t}</button>`).join("")}</div>
+    </div>
+    <button class="btn wide" data-page="pay">Continue with ${state.day}, ${state.slot}</button>`);
+}
+
+function pay() {
+  const s = chosen(), c = COUNTRIES[state.country];
+  const methods = [["CARD", "Credit or debit card"], ["PAY", "Apple Pay or Google Pay"], ...c.extra];
+  return frame(`${steps(3)}
+    <h1>Your details and payment</h1>
+    <div class="card"><dl class="summary" style="align-self:stretch">
+      <dt>Session</dt><dd>${s.name}</dd>
+      <dt>When</dt><dd>${state.day}, ${state.slot}<br>${c.tz}</dd>
+      <dt>Total</dt><dd>${sgd(s.price)}<br>${approx(s.price)}</dd>
+    </dl></div>
+    <label class="field"><span>Your name <small>(the adult booking)</small></span><input type="text" autocomplete="off" placeholder="Alex Tan"></label>
+    <label class="field"><span>Your email <small>for the confirmation and joining link</small></span><input type="email" autocomplete="off" placeholder="alex@example.com"></label>
+    <label class="field"><span>Learners' age group</span><select><option>8-11</option><option>12-15</option><option>16-18</option><option>Adult or early career</option></select></label>
+    <label class="field"><span>Anything we should know? <small>Optional. Please do not include children's names.</small></span><textarea></textarea></label>
+    <label class="check"><input type="checkbox"><span>I am 18 or over, and I am the parent, guardian or teacher responsible for the learners.</span></label>
+    <label class="check"><input type="checkbox"><span>A responsible adult will be present for the whole session.</span></label>
+    <label class="check"><input type="checkbox"><span>I have read the <a href="#">Terms</a> and <a href="#">Privacy</a> pages.</span></label>
+    <h2>Pay in S$</h2>
+    ${countrySelect()}
+    <div class="methods" role="radiogroup" aria-label="Payment method">${methods.map((m, i) => `<label class="method"><input type="radio" name="m" ${i === 0 ? "checked" : ""}><i aria-hidden="true">${m[0]}</i>${m[1]}${i > 1 ? "<small>to be confirmed</small>" : ""}</label>`).join("")}</div>
+    <div class="embed"><span class="label">Stripe's secure payment form goes here</span><p class="approx">Card details are typed into Stripe, never into Littlecore.</p></div>
+    <button class="btn wide" data-page="done">Pay ${sgd(s.price)} and book</button>
+    ${cancelNote()}`);
+}
+
+function done() {
+  const s = chosen(), c = COUNTRIES[state.country];
+  return frame(`${steps(4)}
+    <h1>You are booked!</h1>
+    <p>We have emailed the confirmation, your receipt and the joining link.</p>
+    <div class="card"><dl class="summary" style="align-self:stretch">
+      <dt>Reference</dt><dd>LC-0001</dd>
+      <dt>Session</dt><dd>${s.name}, ${s.mins} minutes</dd>
+      <dt>When</dt><dd>${state.day} 2027, ${state.slot}<br>${c.tz}</dd>
+      <dt>Paid</dt><dd>${sgd(s.price)}</dd>
+    </dl><button class="btn secondary">Add to calendar</button></div>
+    <h2>Before the session</h2>
+    <ul>
+      <li>A grown-up stays for the whole session.</li>
+      <li>Check your internet, camera and microphone.</li>
+      <li>We do not record unless you give consent.</li>
+    </ul>
+    <h2>Need to change it?</h2>
+    <p>Use the link in your email to move or cancel. Refunds go back to the way you paid, within 14 days.</p>
+    <button class="btn secondary" data-page="sessions">Back to sessions</button>`);
+}
+
+function enquiry() {
+  if (state.sent) return frame(`<h1>Enquiry sent</h1>
+    <p>Thank you. We reply by email to the address you gave, usually within 3 working days.</p>
+    <p class="approx">The reply time is an example. You choose it.</p>
+    <p>Nothing is booked or charged until you agree a date and price with us.</p>
+    <button class="btn secondary" data-sent="">Back to the form</button>
+    <button class="btn" data-page="invoice">See the invoice a school would get</button>`);
+  return frame(`<h1>School or group enquiry</h1>
+    <p>Tell us what you have in mind. We reply with a date, price and safeguarding plan.</p>
+    <label class="field"><span>School or organisation</span><input type="text" placeholder="Example Secondary School"></label>
+    <label class="field"><span>Your name</span><input type="text" placeholder="Alex Tan"></label>
+    <label class="field"><span>Work email</span><input type="email" placeholder="alex@school.example"></label>
+    ${countrySelect("For time zones and currency")}
+    <label class="field"><span>What would you like?</span><select><option>School visit (in person, Singapore)</option><option>Online workshop</option><option>A series of sessions</option><option>Something else</option></select></label>
+    <label class="field"><span>Number of learners</span><input type="number" min="1" placeholder="30"></label>
+    <label class="field"><span>Age group</span><select><option>8-11</option><option>12-15</option><option>16-18</option><option>Mixed or adults</option></select></label>
+    <label class="field"><span>Preferred dates</span><input type="text" placeholder="e.g. any Friday in March"></label>
+    <label class="field"><span>Message <small>Optional. No pupils' names, please.</small></span><textarea></textarea></label>
+    <label class="check"><input type="checkbox" id="inv" data-toggle="invfields"><span><b>We need an invoice</b></span></label>
+    <div id="invfields" class="card" hidden style="align-items:stretch">
+      <label class="field"><span>Name to put on the invoice</span><input type="text"></label>
+      <label class="field"><span>Billing address</span><textarea></textarea></label>
+      <label class="field"><span>Accounts email</span><input type="email"></label>
+      <label class="field"><span>Purchase order number <small>if you use them</small></span><input type="text"></label>
+    </div>
+    <label class="check"><input type="checkbox"><span>Use these details to reply to my enquiry, as set out on the <a href="#">Privacy</a> page.</span></label>
+    <button class="btn wide" data-sent="yes">Send enquiry</button>`);
+}
+
+function invoice() {
+  const ph = t => `<span class="example">${t}</span>`;
+  return frame(`<h1>Sample invoice</h1>
+    <p>You send this to a school by email after agreeing the details. It is not a page on the website.</p>
+    <div class="invoice">
+      <h3>Invoice LC-INV-0001</h3>
+      <div class="parties">
+        <div><b>From</b><br>Cameron Mckechnie, trading as Littlecore<br>${ph("Business address")}<br>UEN ${ph("number")}<br>cmckechnie@hotmail.co.uk</div>
+        <div><b>To</b><br>Example Secondary School<br>1 Example Road, Singapore<br>PO number: EX-123</div>
+      </div>
+      <div>Issued 5 January 2027 · Due 4 February 2027 <span class="example">30 days: example</span></div>
+      <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>School visit, half day, up to 30 learners<br>Date: 12 March 2027</td><td>S$600.00</td></tr>
+        <tr><td><b>Total due</b></td><td><b>S$600.00</b></td></tr>
+      </table>
+      <div><b>How to pay</b><br>PayNow or bank transfer to ${ph("account details")}, or by card using the payment link sent with this invoice. Please quote LC-INV-0001.</div>
+      <div>${ph("Not GST-registered: to confirm")}</div>
+      <div>Cancellation: free at any time before the visit, with a full refund of anything paid.</div>
+    </div>`);
+}
+
+function decide() {
+  return `<section class="panel">
+    <h2>1. Booking tool: I suggest changing to Cal.com</h2>
+    <p>You picked Calendly earlier. I have since checked its help pages: payments through Calendly cannot be taken in <b>Singapore dollars</b> (only AUD, CAD, EUR, GBP, USD), it offers <b>no PayNow or GrabPay</b>, and taking payments needs a <b>paid plan</b> (listed from US$10 a month).</p>
+    <div class="scroll"><table>
+      <tr><th>Option</th><th>Good</th><th>Not so good</th></tr>
+      <tr><td><b>A. Cal.com</b> (suggested)</td><td>Free plan includes Stripe payment at booking. One flow, like this mockup.</td><td>S$ and PayNow are not confirmed on its pages. I would test both in Stripe test mode first.</td></tr>
+      <tr><td><b>B. Calendly for times, Stripe link for payment</b></td><td>Keeps Calendly. S$ is possible through Stripe.</td><td>Two separate steps, so people can book without paying and you match payments by hand.</td></tr>
+      <tr><td><b>C. Calendly paid plan, charge in US$</b></td><td>One flow.</td><td>Monthly fee, no S$, no PayNow. Terms page would need changing.</td></tr>
+    </table></div>
+    <p class="approx">Checked 11 December 2026: <a href="https://calendly.com/help/calendly-stripe">Calendly Stripe help</a>, <a href="https://calendly.com/pricing">Calendly pricing</a>, <a href="https://cal.com/pricing">Cal.com pricing</a>. The Privacy page currently names Calendly and would be updated to match.</p>
+
+    <h2>2. Prices and session rules (all examples now)</h2>
+    <div class="scroll"><table>
+      <tr><th>Session</th><th>Learners</th><th>Length</th><th>Example price</th></tr>
+      <tr><td>One-to-one</td><td>1</td><td>45 min</td><td>S$60</td></tr>
+      <tr><td>Small group</td><td>2-6</td><td>60 min</td><td>S$150 per group</td></tr>
+      <tr><td>Online workshop</td><td>7-30</td><td>90 min</td><td>S$320 per workshop</td></tr>
+      <tr><td>School visit</td><td>up to 30</td><td>half day</td><td>from S$600, enquiry only</td></tr>
+    </table></div>
+    <ul>
+      <li>Change any number, name or length. Is a price per group right, or should it be per person?</li>
+      <li>School visits: Singapore only, or other places too?</li>
+      <li>How much notice do you need before a booking, and which days and hours do you teach?</li>
+      <li>Invoices: 30 days to pay? Do schools pay before or after the visit?</li>
+      <li>Reply time promised on enquiries (mockup says 3 working days).</li>
+    </ul>
+
+    <h2>3. Cancellation (already decided, shown as is)</h2>
+    <p>Free cancellation and a full refund, including no-shows. Worth knowing: Stripe normally keeps its processing fee when you refund, so each refunded booking costs you a little, and a no-show still holds your time slot. Keep it as it is?</p>
+
+    <h2>4. Local payment methods</h2>
+    <p>Cards and phone wallets are shown for everyone. PayNow, GrabPay, Alipay and WeChat Pay appear as "to be confirmed". I will check what a Singapore Stripe account can switch on before promising any.</p>
+
+    <h2>5. Before real money (your actions)</h2>
+    <ul>
+      <li>Check ACRA registration, work-pass permission (if you are not a citizen or PR) and your employment contract.</li>
+      <li>Send the UEN and business address. They go on the invoice, Terms and Privacy.</li>
+      <li>Confirm whether you are GST-registered.</li>
+      <li>Create the booking and Stripe accounts yourself. Never paste passwords or secret keys into a chat.</li>
+    </ul>
+    <p>I can build and test everything in Stripe test mode while these are open. Live booking stays off until you say.</p>
+  </section>`;
+}
+
+/* ---------- Rendering ---------- */
+const PAGES = { sessions, time, pay, done, enquiry, invoice, decide };
+function render(top) {
+  const out = document.getElementById("out");
+  out.className = state.width;
+  out.innerHTML = PAGES[state.page]();
+  document.querySelectorAll(".controls button").forEach(b => {
+    const [key, value] = Object.entries(b.dataset)[0];
+    b.setAttribute("aria-pressed", state[key] === value);
+  });
+  history.replaceState(null, "", `#${state.page}-${state.width}`);
+  if (top) window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("button[data-page], a[data-page], button[data-width], button[data-day], button[data-slot], button[data-sent]");
+  if (!el) {
+    if (e.target.closest('.stage a[href="#"]')) e.preventDefault();
+    return;
+  }
+  e.preventDefault();
+  const moved = "page" in el.dataset || "sent" in el.dataset;
+  Object.assign(state, el.dataset);
+  render(moved);
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.set) { state[e.target.dataset.set] = e.target.value; render(); }
+  if (e.target.dataset.toggle) document.getElementById(e.target.dataset.toggle).hidden = !e.target.checked;
+});
+
+const [page, width] = location.hash.slice(1).split("-");
+if (PAGES[page]) Object.assign(state, { page, width: width || "phone" });
+render();
+</script>
+</body>
+</html>

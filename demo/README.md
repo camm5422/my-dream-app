@@ -28,7 +28,8 @@ Hosting is Vercel (free tier). The Vercel project points at this repo with **Roo
 
 - Every branch pushed to GitHub gets its own preview URL (shown on the pull request).
 - `main` publishes to the live URL.
-- No secrets are needed yet. When one is, put it in Vercel's Environment Variables, never in the repo (`.env*` files are git-ignored).
+- Secrets go in Vercel's Environment Variables, never in the repo (`.env*` files are git-ignored). The only one so far is `RESEND_API_KEY`, which is optional and lets the enquiry form send email.
+- Booking and payment setup is in [BOOKING-SETUP.md](BOOKING-SETUP.md). Sessions, prices and booking links are in `content/booking.json`.
 
 ## Layout
 
