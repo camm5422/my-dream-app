@@ -1,0 +1,167 @@
+{
+  "_help": "Mains electricity for the country explorer. Values are the nominal single-phase voltage (line to neutral), frequency and plug types as listed by the source. 'source' is an id in sources.json and 'checked' the date the values were compared with it.",
+  "source": "wiki-mains",
+  "checked": "21 December 2026",
+  "countries": [
+    {
+      "id": "SG",
+      "name": "Singapore",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["G", "C", "M"],
+      "kids": "Most plugs here are big, with three flat pins.",
+      "why": "A charger or kettle made for 230 V and 50 Hz is at home here."
+    },
+    {
+      "id": "MY",
+      "name": "Malaysia",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["G", "C", "M"],
+      "kids": "Malaysia and Singapore use the same kind of plug.",
+      "why": "Same voltage and frequency as Singapore."
+    },
+    {
+      "id": "ID",
+      "name": "Indonesia",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["C", "F"],
+      "kids": "Plugs here have two round pins.",
+      "why": "Same voltage and frequency as Singapore, but a different plug shape."
+    },
+    {
+      "id": "TH",
+      "name": "Thailand",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["A", "B", "C", "O"],
+      "kids": "Sockets here can take flat pins or round pins.",
+      "why": "A plug may fit and the voltage still be wrong for it. Check the label."
+    },
+    {
+      "id": "VN",
+      "name": "Vietnam",
+      "volts": 220,
+      "high": "380 V three-phase",
+      "hz": 50,
+      "plugs": ["A", "C", "B", "F"],
+      "kids": "You may see both flat pins and round pins.",
+      "why": "Flat-pin sockets here carry 220 V, so a fitting plug does not mean a safe one."
+    },
+    {
+      "id": "PH",
+      "name": "Philippines",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 60,
+      "plugs": ["A", "B", "C"],
+      "kids": "Plugs with flat pins are common, but the push is strong.",
+      "why": "A high voltage like Singapore, but 60 Hz like the United States."
+    },
+    {
+      "id": "CN",
+      "name": "China",
+      "volts": 220,
+      "high": "380 V three-phase",
+      "hz": 50,
+      "plugs": ["A", "I"],
+      "kids": "Sockets here often fit more than one shape of plug.",
+      "why": "Socket shape does not tell you the voltage."
+    },
+    {
+      "id": "TW",
+      "name": "Taiwan",
+      "volts": 110,
+      "high": "220 V for large appliances",
+      "hz": 60,
+      "plugs": ["A", "B"],
+      "kids": "Plugs have flat pins and the push is gentle.",
+      "why": "Devices made only for 220 V or more will be weak or will not work."
+    },
+    {
+      "id": "JPE",
+      "name": "Japan (east)",
+      "volts": 100,
+      "high": "200 V for large appliances",
+      "hz": 50,
+      "plugs": ["A", "B"],
+      "kids": "In Tokyo the electricity swings 50 times a second.",
+      "why": "Japan has two frequencies. The east, including Tokyo, uses 50 Hz."
+    },
+    {
+      "id": "JPW",
+      "name": "Japan (west)",
+      "volts": 100,
+      "high": "200 V for large appliances",
+      "hz": 60,
+      "plugs": ["A", "B"],
+      "kids": "In Osaka it swings 60 times a second. Same country!",
+      "why": "The west, including Osaka, uses 60 Hz. Power crosses between east and west only through special converters and links."
+    },
+    {
+      "id": "KR",
+      "name": "South Korea",
+      "volts": 220,
+      "high": "380 V three-phase",
+      "hz": 60,
+      "plugs": ["C", "F"],
+      "kids": "Korea uses round pins.",
+      "why": "A high voltage like Europe, but 60 Hz like the United States."
+    },
+    {
+      "id": "GB",
+      "name": "United Kingdom",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["G", "D", "M"],
+      "kids": "The UK mostly uses the same kind of plug as Singapore.",
+      "why": "Same voltage and frequency as Singapore."
+    },
+    {
+      "id": "US",
+      "name": "United States",
+      "volts": 120,
+      "high": "240 V for large appliances",
+      "hz": 60,
+      "plugs": ["A", "B"],
+      "kids": "Plugs here have flat pins. The push is gentler.",
+      "why": "Devices made only for 120 V can be damaged on a 230 V supply."
+    },
+    {
+      "id": "AU",
+      "name": "Australia",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["I"],
+      "kids": "The flat pins here are tilted, like a little face.",
+      "why": "The same numbers as Singapore with a different plug."
+    },
+    {
+      "id": "IN",
+      "name": "India",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["D", "C", "M"],
+      "kids": "Plugs here can have three big round pins.",
+      "why": "Same voltage and frequency as Singapore."
+    },
+    {
+      "id": "DE",
+      "name": "Germany",
+      "volts": 230,
+      "high": "400 V three-phase",
+      "hz": 50,
+      "plugs": ["F", "C"],
+      "kids": "Round pins, sunk into a round hole in the wall.",
+      "why": "The same voltage and frequency as much of Europe."
+    }
+  ]
+}

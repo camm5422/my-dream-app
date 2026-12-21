@@ -36,6 +36,8 @@ export default async function LessonListPage({ params }: PageProps<"/learn/[trac
 
       {topics.map((topic) => {
         const inTopic = lessons.filter((lesson) => lesson.topic === topic.id);
+        // Some topics exist in only some zones, so they get no "coming soon" card elsewhere
+        if (inTopic.length === 0 && topic.hideWhenEmpty) return null;
         return (
           <section key={topic.id}>
             <h2>{topic.title}</h2>

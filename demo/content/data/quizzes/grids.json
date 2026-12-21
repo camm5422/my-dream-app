@@ -1,0 +1,174 @@
+[
+  {
+    "question": "What do we count in volts?",
+    "options": ["How hard electricity pushes", "How heavy a plug is", "How long a wire is"],
+    "answer": 0,
+    "explanation": "Voltage is how hard electricity pushes.",
+    "track": "kids",
+    "topic": "grids"
+  },
+  {
+    "question": "What do we count in hertz?",
+    "options": [
+      "How hot a kettle gets",
+      "How many times a second the electricity swings",
+      "How many sockets a room has"
+    ],
+    "answer": 1,
+    "explanation": "Hertz counts the swings in one second.",
+    "track": "kids",
+    "topic": "grids"
+  },
+  {
+    "question": "What does a plug adapter change?",
+    "options": ["The push", "The swings", "The shape of the plug"],
+    "answer": 2,
+    "explanation": "An adapter changes only the shape.",
+    "track": "kids",
+    "topic": "grids"
+  },
+  {
+    "question": "Which country uses both 50 and 60 hertz?",
+    "options": ["Japan", "Singapore", "India"],
+    "answer": 0,
+    "explanation": "East Japan uses 50 hertz and west Japan uses 60 hertz.",
+    "track": "kids",
+    "topic": "grids"
+  },
+  {
+    "question": "Before you take a gadget abroad, what should you do?",
+    "options": [
+      "Push the plug in and see",
+      "Ask a grown-up to check the plug and label",
+      "Put something in the socket"
+    ],
+    "answer": 1,
+    "explanation": "Never experiment with sockets.",
+    "track": "kids",
+    "topic": "grids"
+  },
+  {
+    "question": "A label says 100-240 V, 50/60 Hz. What does it mean?",
+    "options": [
+      "It works on most home supplies",
+      "It only works in Japan",
+      "It needs a voltage converter in Europe"
+    ],
+    "answer": 0,
+    "explanation": "Those ranges cover home supplies, though the plug may need an adapter.",
+    "track": "students",
+    "topic": "grids"
+  },
+  {
+    "question": "What does alternating current do?",
+    "options": [
+      "Flows one way only",
+      "Changes direction again and again",
+      "Stays still in the wire"
+    ],
+    "answer": 1,
+    "explanation": "It reverses many times each second.",
+    "track": "students",
+    "topic": "grids"
+  },
+  {
+    "question": "A 120 V hair dryer is plugged into 230 V with an adapter. What happens?",
+    "options": ["It works normally", "It runs a bit slowly", "It can overheat or be damaged"],
+    "answer": 2,
+    "explanation": "The adapter does not change the voltage.",
+    "track": "students",
+    "topic": "grids"
+  },
+  {
+    "question": "A wind farm trips and nothing replaces it yet. What does the frequency do?",
+    "options": ["It falls", "It rises", "It stays exactly the same"],
+    "answer": 0,
+    "explanation": "The missing energy comes from spinning machines, which slow down.",
+    "track": "students",
+    "topic": "missions"
+  },
+  {
+    "question": "Which gas droop setting pushes harder for the same frequency drop?",
+    "options": ["12%", "4%", "They push the same"],
+    "answer": 1,
+    "explanation": "A smaller droop percentage gives more extra power for each step down.",
+    "track": "students",
+    "topic": "missions"
+  },
+  {
+    "question": "What is load shedding?",
+    "options": [
+      "Making more power",
+      "Painting power lines",
+      "Switching off some customers on purpose"
+    ],
+    "answer": 2,
+    "explanation": "It stops the frequency falling further and saves the rest of the grid.",
+    "track": "students",
+    "topic": "missions"
+  },
+  {
+    "question": "Roughly what does a resistive heater rated for 230 V give on 115 V?",
+    "options": ["Half its power", "A quarter of its power", "The same power"],
+    "answer": 1,
+    "explanation": "Power varies with the square of voltage.",
+    "track": "pros",
+    "topic": "grids"
+  },
+  {
+    "question": "How can power cross between Japan's 50 Hz and 60 Hz areas?",
+    "options": [
+      "Through frequency converters or HVDC links",
+      "Through ordinary transformers",
+      "It cannot cross at all"
+    ],
+    "answer": 0,
+    "explanation": "A transformer cannot change frequency.",
+    "track": "pros",
+    "topic": "grids"
+  },
+  {
+    "question": "Why is changing a country's frequency so hard?",
+    "options": [
+      "Frequency is a law of nature",
+      "A vast amount of equipment is built around it",
+      "Cables only carry one frequency"
+    ],
+    "answer": 1,
+    "explanation": "Generators, motors and more are designed for it.",
+    "track": "pros",
+    "topic": "grids"
+  },
+  {
+    "question": "Why does a motor start dip the voltage more on a weak grid?",
+    "options": [
+      "The starting current is large compared with the grid's fault level",
+      "Weak grids use thinner plugs",
+      "The motor gets heavier"
+    ],
+    "answer": 0,
+    "explanation": "A rough estimate is draw divided by fault level plus draw.",
+    "track": "pros",
+    "topic": "missions"
+  },
+  {
+    "question": "Why can reduced-voltage starting fail on a loaded conveyor?",
+    "options": [
+      "The belt runs backwards",
+      "Starting torque falls with the reduced voltage or current",
+      "The frequency doubles"
+    ],
+    "answer": 1,
+    "explanation": "A heavy load needs more torque than the method can give.",
+    "track": "pros",
+    "topic": "missions"
+  },
+  {
+    "question": "What does a variable speed drive raise gradually when starting a motor?",
+    "options": ["Only the current", "Voltage and frequency together", "The fault level"],
+    "answer": 1,
+    "explanation": "That lets it give high torque with a modest current.",
+    "track": "pros",
+    "topic": "missions"
+  }
+]
