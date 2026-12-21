@@ -11,6 +11,21 @@
 - [x] Mock the "plug in the wrong one" explainer
 - [x] Link from `mockups/index.html`, commit and push
 
+### Round 2: more depth (owner interview, 21 December 2026)
+
+The owner found round 1 too basic for Students and Pros; Kids is right as it is. Decisions:
+- **Shape:** short "control room missions", about 10-15 minutes each, four per zone. Mock up one per zone first, then the other six once the style is approved.
+- **Students:** frequency and droop; fault ride-through; voltage and reactive power; inertia and blackouts.
+- **Pros:** motor starting; faults and protection; inverter-based grids; stability and black start. Learners are under 18, so keep it engaging, not professional training.
+- **Hook:** the learner is the operator; a bad choice darkens part of the town and they can retry at once.
+- **SMR link:** every mission is on a town grid that includes a generic SMR.
+- **Maths:** optional "show me the maths" fold-out.
+- **Stories:** Claude drafts from public sources; the owner corrects and may add notes on motor starting, ride-through and protection, and why a reactor needs the grid.
+
+- [x] Sample missions: `mockups/07-grids-lesson/missions.html` ("Hold the frequency" and "Start the big pump")
+- [ ] Owner approves the mission style
+- [ ] Mock the other six missions
+
 ## Gate 1: Your review of the mockup
 - [ ] You approve the explorer interaction and lesson structure
 - [ ] You supply or approve lesson wording per track
