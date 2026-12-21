@@ -79,7 +79,7 @@ Each milestone: mockup first, your approval, then real code, then your confirmat
 | 03 | [Landing and bio](milestones/03-landing-and-bio.md) | [x] | [x] | [x] | [x] |
 | 04 | [Legal and safety pages](milestones/04-legal-and-safety-pages.md) | [x] | [x] | [x] | [x] |
 | 05 | [Content pipeline](milestones/05-content-pipeline.md) | [x] | [x] | [x] | [x] |
-| 06 | [Booking and payments](milestones/06-booking-and-payments.md) | [ ] | [ ] | [ ] | [ ] |
+| 06 | [Booking and payments](milestones/06-booking-and-payments.md) | [x] | [x] | [ ] | [ ] |
 | 07 | [Grids lesson](milestones/07-grids-lesson.md) | [ ] | [ ] | [ ] | [ ] |
 | 08 | [SMR basics lesson](milestones/08-smr-basics-lesson.md) | [ ] | [ ] | [ ] | [ ] |
 | 09 | [SMR simulator v1](milestones/09-smr-simulator-v1.md) | [ ] | [ ] | [ ] | [ ] |
