@@ -34,8 +34,8 @@ Owner steps for the open boxes: `demo/BOOKING-SETUP.md`.
 
 ## Gate 2: Your confirmation and merge
 - [ ] You make a test booking and payment yourself and confirm
-- [ ] Pull request merged into `main` (only after your go-ahead)
-- [ ] Tick this milestone in the PLAN.md index
+- [x] Pull request merged into `main` (only after your go-ahead). Merged 21 December 2026 with online booking switched off
+- [x] Tick this milestone in the PLAN.md index
 
 ## Done when
 A test customer can book, pay and receive confirmation, and a school enquiry reaches you.
