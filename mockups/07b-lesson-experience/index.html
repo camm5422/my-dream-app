@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07b Lesson experience mockup</title>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../../demo/src/styles/components.css">
+<style>
+  body { background:#e9edf3; color:var(--lc-ink); }
+  .wrap { max-width:1100px; }
+  .ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .ctl b { min-width:64px; font-size:.9rem; }
+  .ctl button { min-height:var(--tap-min); padding:0 14px; border:2px solid var(--lc-teal-deep); border-radius:14px; background:#fff; color:var(--lc-teal-deep); font:inherit; font-weight:700; cursor:pointer; }
+  .ctl button[aria-pressed="true"] { background:var(--lc-teal-deep); color:#fff; }
+  .stage { background:var(--bg); color:var(--text); font-family:var(--font-body); border-radius:20px; overflow:hidden; box-shadow:0 4px 18px rgba(16,34,43,.25); margin:16px 0 40px; }
+  .stage.phone { max-width:390px; margin-inline:auto; }
+  .stage h1,.stage h2,.stage h3 { font-family:var(--font-head); margin:0; line-height:1.2; }
+  .stage p { margin:0; }
+  .hdr { background:var(--card); border-bottom:4px solid var(--accent2); padding:8px 16px; font-family:var(--font-head); font-weight:800; font-size:1.4rem; min-height:56px; display:flex; align-items:center; }
+  .pg { display:grid; gap:16px; padding:20px 16px 40px; max-width:760px; margin:0 auto; }
+  .crumbs { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.9rem; }
+  .crumbs a { min-height:44px; display:inline-flex; align-items:center; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { background:var(--card); border:2px solid var(--border); border-radius:999px; padding:2px 12px; font-size:.85rem; }
+  .box { display:grid; gap:10px; background:var(--card); border:2px solid var(--border); border-radius:var(--radius); padding:16px; }
+  .box.goal { border-color:var(--accent); }
+  .box ul { margin:0; padding-left:1.2rem; }
+  .small { font-size:.85rem; color:var(--muted); }
+  .opt { display:flex; gap:10px; align-items:center; min-height:var(--tap-min); padding:8px 14px; border:2px solid var(--accent); border-radius:var(--radius); background:transparent; color:var(--text); font:inherit; text-align:left; cursor:pointer; width:100%; }
+  .opt:focus-visible,.ctl button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid var(--focus,#1b6fd1); outline-offset:2px; }
+  .opt.right { border-color:#1c7a3c; background:#e6f4ea; }
+  .opt.wrong { border-color:#a33; background:#fbeaea; }
+  .fb { border-left:6px solid var(--accent); padding:8px 12px; background:var(--bg); border-radius:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn.alt { background:transparent; color:var(--accent); border:2px solid var(--accent); }
+  label { font-weight:700; display:block; }
+  input[type=range] { width:100%; min-height:44px; }
+  .eq { font-family:var(--font-mono); font-size:.85rem; background:var(--bg); border-radius:8px; padding:8px 10px; overflow-wrap:anywhere; }
+  .trace { width:100%; height:auto; border:2px solid var(--muted); border-radius:var(--radius); background:var(--card); }
+  .trace text { fill:var(--muted); font:11px var(--font-mono); }
+  details { border:2px dashed var(--muted); border-radius:var(--radius); padding:0 14px; }
+  summary { min-height:var(--tap-min); display:flex; align-items:center; font-weight:700; cursor:pointer; }
+  details>div { padding-bottom:12px; display:grid; gap:8px; }
+  .done { color:#1c7a3c; font-weight:700; }
+  .sec { font-size:1.25rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="badge">Milestone 07b mockup</p>
+  <h1>Lesson experience: shared lesson frame, mission result and private progress</h1>
+  <p class="mock-note">Fake data and unreviewed wording. The three zones share one frame but the content differs. The knowledge check, the mission and the progress panel all work here so you can feel them. Numbers in the mission are the same made-up town grid as milestone 07. Progress in this mockup lives only in this page, not in your browser.</p>
+  <div class="ctl" role="group" aria-label="Zone"><b>Zone</b>
+    <button data-z="kids">Kids</button><button data-z="students">Students</button><button data-z="pros">Pros</button></div>
+  <div class="ctl" role="group" aria-label="Width"><b>View</b>
+    <button data-w="phone">Phone</button><button data-w="desktop">Desktop</button></div>
+  <div id="out"></div>
+</main>
+<script>
+const Z = {
+ kids: {
+  title:"Plugs around the world", mins:8, ages:"8-11", zone:"Kids zone", prev:null, next:"Where does your light come from?",
+  scenario:"Cori is packing for a trip to Japan. Her tablet charger has a flat two-pin plug. Will it be safe to plug in?",
+  outcomes:["Say what volts and hertz count.","Tell what a plug adapter changes, and what it does not.","Find out if a gadget can go abroad by reading its label."],
+  sections:[["Two numbers on every plug",["<b>Volts</b> tell us how hard electricity pushes. <b>Hertz</b> tell us how many times a second it swings back and forth.","Homes in different countries use different volts. Most use 50 or 60 hertz."]],
+            ["Try it",["(Country explorer and 'wrong plug' activity appear here, unchanged.)"]]],
+  safety:"Never put a plug into a socket that it does not fit easily, and never use an adapter for a gadget that says it cannot. Ask a grown-up to help.",
+  recap:"Volts are the push. Hertz are the swings. An adapter changes only the shape of the plug.",
+  q:{q:"What does a plug adapter change?",o:["The push (volts)","The swings (hertz)","Only the shape of the plug"],a:2,
+     why:["Not quite. An adapter does not change the push. A converter does that, and only some gadgets can use one.","Not quite. Adapters do not change the swings either.","Yes! An adapter only changes the shape so the plug fits the socket."]},
+  step:"Next: find out where your light really comes from."
+ },
+ students: {
+  title:"Volts and hertz around the world", mins:10, ages:"12-15", zone:"Students zone", prev:null, next:"Hold the frequency (mission)",
+  scenario:"You are packing a 2,300 W kettle for a year abroad. At home it runs on 230 V. Your host country uses 120 V. What happens?",
+  outcomes:["Use power = voltage × current to compare countries.","Work out the time of one cycle from the frequency.","Decide whether a gadget needs an adapter, a converter, or should stay at home."],
+  sections:[["Volts, amps and watts",["Power (W) = voltage (V) × current (A). The same 2,300 W kettle draws 10 A at 230 V.","At 120 V it would need 2,300 ÷ 120 ≈ 19 A for the same power, but a kettle simply heats more slowly on lower voltage. Kettles are built for one voltage, so it is a bad plan."]],
+            ["Hertz and the length of a cycle",["Time of one cycle = 1 ÷ frequency. At 50 Hz that is 1 ÷ 50 = 0.020 s (20 ms). At 60 Hz it is about 16.7 ms.","Many electronic chargers say 100-240 V, 50/60 Hz, so they cope with both. Motors and clocks often do not."]],
+            ["Explore and pack",["(Country explorer and 'wrong plug' activity appear here, unchanged.)"]]],
+  safety:"Do not use converters or adapters with a gadget unless its label allows it. This lesson is for learning and is not advice for wiring or repairs.",
+  recap:"Power is volts times amps. A cycle lasts 1 ÷ hertz. Adapter = shape. Converter = voltage. Some gadgets stay home.",
+  q:{q:"A charger label says 100-240 V, 50/60 Hz. You land in a country with 120 V, 60 Hz. What do you need?",o:["A converter","Probably only a plug adapter","Nothing at all, plugs are universal"],a:1,
+     why:["Not needed. The label shows the charger already accepts 100-240 V, so it handles the voltage itself.","Right. The label covers 120 V and 60 Hz, so only the plug shape may differ.","Plug shapes differ between countries, so you may still need an adapter."]},
+  step:"Next: take the Hold the frequency mission and see why 50 or 60 Hz matters to a whole grid."
+ },
+ pros: {
+  title:"Nominal voltage and frequency: why grids differ", mins:12, ages:"16+", zone:"Pros zone", prev:null, next:"Start the big pump (mission)",
+  scenario:"A manufacturer wants one motor product for Japan, Singapore and the US. Which differences are inherited from history, and which are real engineering constraints?",
+  outcomes:["Explain why 50 Hz and 60 Hz systems coexist and what that costs.","Describe how nominal voltage differs from the voltage actually delivered.","Name what a design would have to check before a product crosses a border."],
+  sections:[["History, not physics",["Both frequencies came from early commercial choices that became locked in by installed equipment. Neither is technically superior; Japan still has both."]],
+            ["Nominal is not actual",["Nominal voltage is a name for the system. Real supply sits within an allowed band set by national rules or the network's licence. Standards such as IEC 60038 list standard nominal voltages; this lesson does not cover its detail. (Wording to verify against the published standard before release.)"]],
+            ["Assumptions and limits",["The explorer's values are typical residential values. They exclude industrial supplies, tolerances and local exceptions, and must not be used for design."]]],
+  safety:"Educational only. Not a design tool or an installation guide.",
+  recap:"Frequency and voltage choices are historical and entrenched. Nominal values hide permitted bands. Cross-border products need checks beyond the headline numbers.",
+  q:{q:"What does 'nominal voltage' mean?",o:["The exact voltage at every socket","The name of the system voltage, with the actual supply allowed to vary within a band","The highest voltage a grid can carry"],a:1,
+     why:["No. Actual voltage varies with load and location.","Yes. It is a label for the system, with the delivered voltage held inside permitted limits.","No. That would be a rating, not the nominal value."]},
+  step:"Next: Start the big pump, on motor starting, voltage dip and fault level."
+ }
+};
+const state={z:"kids",w:"phone",done:{},seen:{},ans:null,mission:{spare:100,droop:5,ran:false,hint:false}};
+
+/* frequency sim, copied from the real mission (made-up town grid) */
+function sim(spare,droop){const F0=50,S=3600,LOAD=650,LOSS=100,G=300;let df=0,gas=0,shed=0,st=0,low=50,black=false;const pts=[];
+ for(let i=0;i<=3000;i++){const t=i*.02,f=F0+df;if(i%10===0)pts.push([t,black?47.5:f]);if(black||t<2)continue;
+  const w=Math.max(0,-df/F0/(droop/100)*G);gas+=(Math.min(spare,w)-gas)*.02/2;
+  df+=F0/(2*S)*(-LOSS+gas+shed-1.5*LOAD*df/F0)*.02;low=Math.min(low,F0+df);
+  if(st===0&&F0+df<48.8){st=1;shed+=65}if(st===1&&F0+df<48.4){st=2;shed+=65}if(F0+df<47.5)black=true}
+ return{pts,low,st,black,end:pts[pts.length-1][1]}}
+function trace(r){const W=480,H=180,x=t=>40+t/60*(W-50),y=f=>10+(50.2-f)/(50.2-47.4)*(H-30);
+ let d=r.pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+ return `<svg class="trace" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frequency over 60 seconds. Lowest point ${r.low.toFixed(2)} hertz."><line x1="40" x2="${W-10}" y1="${y(49)}" y2="${y(49)}" stroke="#888" stroke-dasharray="4"/><text x="4" y="${y(49)+4}">49</text><text x="4" y="${y(50)+4}">50</text><text x="4" y="${y(48)+4}">48</text><text x="${W-60}" y="${H-4}">time (s)</text><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
+
+function render(){
+ const c=Z[state.z],m=state.mission,key=state.z;
+ const q=c.q,a=state.ans;
+ const opts=q.o.map((o,i)=>{const cls=a===null?"":(i===q.a?"right":(i===a?"wrong":""));
+   const tag=a===null?"":(i===q.a?"✔ Correct: ":(i===a?"✘ Not this one: ":""));
+   return `<button class="opt ${cls}" data-o="${i}" ${a!==null?'aria-disabled="true"':""}>${tag}${o}</button>`}).join("");
+ let result="";
+ if(state.z==="students"){const r=sim(m.spare,m.droop);
+  const verdict=r.black?"Blackout. Frequency fell below 47.5 Hz and the generators tripped.":r.st===0?"Held. No customers were switched off.":`Partly held. ${r.st} block${r.st>1?"s":""} of customers (${r.st*10}% of the town) were switched off to save the grid.`;
+  const why=r.black?"Not enough spare power was answering fast enough while frequency fell.":r.st===0?"Gas stations had enough spare power and a stiff enough droop to replace the lost 100 MW before frequency reached 48.8 Hz.":"The generators answered, but frequency still dropped below the first load-shedding trigger (48.8 Hz).";
+  result=`<section class="box goal" aria-labelledby="mh"><h3 id="mh" class="sec">Mission: Hold the frequency</h3>
+   <p><b>Objective:</b> a wind farm will trip and remove 100 MW. Keep the frequency above 48.8 Hz so nobody is switched off.</p>
+   <p class="small">Defaults: spare power 100 MW, droop 5%. Simplified: the real grid has many more generators and slower responses. Not a design tool.</p>
+   <div><label for="sp">Spare gas power: <output id="spo">${m.spare}</output> MW</label><input id="sp" type="range" min="0" max="300" step="10" value="${m.spare}">
+   <p class="small">How much extra power the gas station can add when frequency falls.</p></div>
+   <div><label for="dr">Droop: <output id="dro">${m.droop}</output> %</label><input id="dr" type="range" min="2" max="10" step="1" value="${m.droop}">
+   <p class="small">A lower droop means the station reacts more strongly to a small fall in frequency.</p></div>
+   <div class="row"><button class="btn" id="run">Trip the wind farm</button><button class="btn alt" id="hint" aria-expanded="${m.hint}">Hint</button><button class="btn alt" id="reset">Reset to defaults</button></div>
+   ${m.hint?`<p class="fb">Hint: 100 MW is lost, so you need at least 100 MW spare. Try droop of 5% or lower.</p>`:""}
+   ${m.ran?`<div role="status" class="fb"><b>Result: ${verdict}</b><br>Lowest frequency: ${r.low.toFixed(2)} Hz. ${why}</div>${trace(r)}
+   <details><summary>Show me the maths</summary><div><p>Frequency starts to fall at (50 × 100) ÷ (2 × 3600) ≈ 0.69 Hz per second. Droop turns each 0.1 Hz fall into extra MW from the station.</p><p class="eq">ΔP = (Δf ÷ 50) ÷ droop × rating</p></div></details>
+   <button class="btn alt" id="retry">Try again with new settings</button>`:`<p class="small">Press the button to see what happens. You can try as many times as you like.</p>`}</section>`}
+ const prog=Object.keys(state.done).length;
+ const sectionsHtml=c.sections.map(s=>`<section><h2 class="sec">${s[0]}</h2>${s[1].map(p=>`<p>${p}</p>`).join("")}</section>`).join("");
+ document.getElementById("out").innerHTML=`<div class="stage ${state.w}" data-track="${state.z}">
+ <div class="hdr">Littlecore</div>
+ <div class="pg">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#">← ${c.zone}</a><span>Lesson 2 of 3 in Grids</span></nav>
+  <header><h1>${c.title}</h1><div class="meta"><span class="pill">${c.ages}</span><span class="pill">${c.mins} min</span><span class="pill ${state.done[key]?"done":""}">${state.done[key]?"✔ Completed":"Not completed yet"}</span></div></header>
+  <section class="box goal" aria-labelledby="lg"><h2 id="lg" class="sec">You will learn to…</h2><ul>${c.outcomes.map(o=>`<li>${o}</li>`).join("")}</ul></section>
+  <section><h2 class="sec">Start here</h2><p>${c.scenario}</p></section>
+  ${sectionsHtml}
+  <div class="box" style="border-color:#c1651b"><b>Safety</b><p>${c.safety}</p></div>
+  ${result}
+  <section class="box" aria-labelledby="rc"><h2 id="rc" class="sec">Recap</h2><p>${c.recap}</p></section>
+  <section class="box" aria-labelledby="kc"><h2 id="kc" class="sec">Check yourself</h2><p><b>${q.q}</b></p><div class="fieldset" role="group" aria-label="Answers">${opts}</div>
+   ${a!==null?`<p class="fb" role="status">${a===q.a?"✔ Correct. ":"✘ Not quite. "}${q.why[a]}</p><div class="row">${a!==q.a?'<button class="btn alt" id="again">Try again</button>':""}</div>`:""}
+  </section>
+  <section class="box goal" aria-labelledby="nx"><h2 id="nx" class="sec">What next?</h2><p>${c.step}</p><div class="row"><a class="btn" href="#">${c.next} →</a><a class="btn alt" href="#">Back to ${c.zone}</a></div></section>
+  <section class="box" aria-labelledby="pv"><h2 id="pv" class="sec">Your progress, kept on this device</h2>
+   <p class="small">We store only which lessons you finished and your check answers, in this browser on this device. No name, no account, nothing sent anywhere. Clearing your browser data also removes it.</p>
+   <p>Completed on this device: <b>${prog} of 3 zones in this mockup</b></p>
+   <div class="row"><button class="btn alt" id="reset-all">Reset my progress</button></div></section>
+  <p class="small">Educational, not for design. Sources: Wikipedia, "Mains electricity by country"; NESO, "What is frequency?" (links shown in the real page).</p>
+ </div></div>`;
+ document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===state.z));
+ document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===state.w));
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.z){state.z=t.dataset.z;state.ans=null;state.mission.ran=false;state.mission.hint=false}
+ else if(t.dataset.w)state.w=t.dataset.w;
+ else if(t.dataset.o&&state.ans===null){state.ans=+t.dataset.o;if(state.ans===Z[state.z].q.a)state.done[state.z]=true}
+ else if(t.id==="again")state.ans=null;
+ else if(t.id==="run")state.mission.ran=true;
+ else if(t.id==="retry")state.mission.ran=false;
+ else if(t.id==="hint")state.mission.hint=!state.mission.hint;
+ else if(t.id==="reset"){Object.assign(state.mission,{spare:100,droop:5,ran:false,hint:false})}
+ else if(t.id==="reset-all"){state.done={};state.ans=null}
+ else return;
+ render()});
+document.addEventListener("input",e=>{if(e.target.id==="sp"){state.mission.spare=+e.target.value;document.getElementById("spo").textContent=e.target.value}
+ if(e.target.id==="dr"){state.mission.droop=+e.target.value;document.getElementById("dro").textContent=e.target.value}});
+render();
+</script>
+</body>
+</html>
