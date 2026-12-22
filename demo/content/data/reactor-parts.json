@@ -1,0 +1,47 @@
+{
+  "_help": "Parts of the generic reactor diagram. One description per zone. Generic layout only, not any vendor's design.",
+  "parts": [
+    {
+      "id": "core",
+      "name": "Reactor core",
+      "kids": "A tiny, very hot furnace. Special fuel splits apart and makes heat, with no flames and no smoke.",
+      "students": "Fuel pellets sit in sealed rods. Splitting uranium atoms (fission) releases heat. Water flows past the rods and carries it away.",
+      "pros": "Low-enriched uranium oxide fuel in sealed cladding. Fission heat is removed by the primary coolant. Core power follows reactivity, which rods, coolant temperature and fuel temperature feedback all influence."
+    },
+    {
+      "id": "rods",
+      "name": "Control rods",
+      "kids": "Cori's brakes. Slide them in and the furnace slows down. Slide them all the way in and it stops.",
+      "students": "Rods that soak up neutrons. Pushing them into the core slows the chain reaction and pulling them out speeds it up. Dropping them all in shuts the reactor down.",
+      "pros": "Neutron-absorbing rods give reactivity control and shutdown. Many designs insert them by gravity or spring when power is lost. Some designs add dissolved boron or burnable absorbers."
+    },
+    {
+      "id": "sg",
+      "name": "Steam generator",
+      "kids": "A kettle for a giant. Hot water from the core heats a second lot of water, which turns into steam.",
+      "students": "Heat passes through tube walls from the hot primary water to separate secondary water, which boils. The two loops never mix, so the water that touched the core stays inside.",
+      "pros": "Heat-transfer boundary between the primary and secondary loops. Keeping them separate holds primary coolant inside the containment. Some SMR designs place the steam generator inside the reactor vessel."
+    },
+    {
+      "id": "turbine",
+      "name": "Turbine and generator",
+      "kids": "Steam spins a big wheel, like wind turning a pinwheel. The spinning makes electricity.",
+      "students": "Steam expands through turbine blades and spins a shaft. The shaft turns a generator, where magnets moving past coils make the current. The grid's 50 or 60 Hz is set by how fast it spins.",
+      "pros": "Steam turbine coupled to a synchronous generator. Shaft speed is locked to grid frequency, so the plant adds rotating inertia and can support frequency control."
+    },
+    {
+      "id": "cond",
+      "name": "Cooler (condenser)",
+      "kids": "A cooler that turns steam back into water so it can go round again.",
+      "students": "Steam leaving the turbine is cooled back into water, using a river, the sea or a cooling tower. The water is pumped back to be heated again.",
+      "pros": "Rejects the cycle's waste heat to the ultimate heat sink. Thermal efficiency near one third is typical for water-cooled reactors, so most of the heat is rejected."
+    },
+    {
+      "id": "pool",
+      "name": "Safety water pool",
+      "kids": "A giant bath that helps keep the furnace cool all by itself. No one has to press a button.",
+      "students": "Many SMR designs put the reactor in or beside a large pool of water. If power is lost, natural forces such as gravity and rising hot water move heat into the pool, with no pumps or people needed. This is called passive safety.",
+      "pros": "Passive decay-heat removal relies on natural circulation, gravity and stored water rather than powered equipment. Designs differ, and the time before any operator action is needed is design-specific. Generic description only."
+    }
+  ]
+}

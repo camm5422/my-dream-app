@@ -1,0 +1,194 @@
+[
+  {
+    "question": "What does fuel do inside a reactor?",
+    "options": ["Makes heat", "Makes wind", "Makes snow"],
+    "answer": 0,
+    "explanation": "Fuel atoms split and give out heat.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "What spins the turbine?",
+    "options": ["Sand", "Steam", "Sunlight"],
+    "answer": 1,
+    "explanation": "Heat boils water into steam, and steam spins the wheel.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "What do control rods do?",
+    "options": ["Make the lights brighter", "Cool the tea", "Slow the reactor down"],
+    "answer": 2,
+    "explanation": "They are the reactor's brakes.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "What does the generator make?",
+    "options": ["Electricity", "Rain", "Plugs"],
+    "answer": 0,
+    "explanation": "The spinning generator makes electricity.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "What does the S in SMR stand for?",
+    "options": ["Super", "Small", "Sticky"],
+    "answer": 1,
+    "explanation": "SMR means Small Modular Reactor.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "Why is 'modular' like building blocks?",
+    "options": [
+      "It is made of toys",
+      "It floats",
+      "You can add another block when you need more power"
+    ],
+    "answer": 2,
+    "explanation": "Modules are built in a factory and can be added.",
+    "track": "kids",
+    "topic": "smr"
+  },
+  {
+    "question": "What happens in a chain reaction?",
+    "options": ["Each split causes more splits", "Atoms join together", "Water turns to ice"],
+    "answer": 0,
+    "explanation": "Neutrons released by one split go on to split other atoms.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "What do control rods absorb?",
+    "options": ["Steam", "Neutrons", "Voltage"],
+    "answer": 1,
+    "explanation": "Absorbing neutrons slows the chain reaction.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "Why are the primary and secondary water loops kept separate?",
+    "options": [
+      "To save pipes",
+      "To make steam colder",
+      "So water that touched the core stays inside"
+    ],
+    "answer": 2,
+    "explanation": "The steam generator passes heat across tube walls only.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "What sets the 50 or 60 Hz of the electricity?",
+    "options": ["How fast the generator spins", "The size of the pool", "The colour of the steam"],
+    "answer": 0,
+    "explanation": "Generator speed is tied to grid frequency.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "What is decay heat?",
+    "options": ["Heat from the sun", "Heat the fuel makes after shutdown", "Heat lost in cables"],
+    "answer": 1,
+    "explanation": "It must still be removed after the reactor is shut down.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "What does passive safety rely on?",
+    "options": ["Extra pumps", "Quick button presses", "Natural forces such as gravity"],
+    "answer": 2,
+    "explanation": "It works without power or people.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "The IAEA counts a reactor as small up to about how much electric power?",
+    "options": ["300 MW", "3 MW", "30,000 MW"],
+    "answer": 0,
+    "explanation": "Up to about 300 MW(e) per unit.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "What is the job of the condenser?",
+    "options": ["Split atoms", "Turn steam back into water", "Store electricity"],
+    "answer": 1,
+    "explanation": "The water is then pumped round again.",
+    "track": "students",
+    "topic": "smr"
+  },
+  {
+    "question": "Which feedback gives a water-cooled reactor inherent self-limiting behaviour?",
+    "options": [
+      "Positive void coefficient",
+      "Higher boron price",
+      "Negative temperature coefficient"
+    ],
+    "answer": 2,
+    "explanation": "Rising temperature reduces reactivity.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "Why do delayed neutrons matter?",
+    "options": ["They make reactor control practical", "They raise voltage", "They cool the pool"],
+    "answer": 0,
+    "explanation": "They slow the response so control systems can keep up.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "Which is one of the fundamental safety functions?",
+    "options": ["Maximise output", "Remove heat from the fuel", "Reduce staff"],
+    "answer": 1,
+    "explanation": "The three are control reactivity, remove heat and confine radioactive material.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "What does an integral layout put inside the reactor vessel?",
+    "options": ["The turbine", "The condenser", "The steam generator"],
+    "answer": 2,
+    "explanation": "This removes large external primary piping.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "How is the claimed benefit of passive safety demonstrated?",
+    "options": ["By safety analysis", "By assumption", "By marketing"],
+    "answer": 0,
+    "explanation": "It has to be shown, not assumed.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "Why is a synchronous generator relevant to grid frequency?",
+    "options": ["It makes DC", "Its shaft speed is locked to grid frequency", "It cancels voltage"],
+    "answer": 1,
+    "explanation": "The plant adds rotating inertia.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "Roughly what thermal efficiency is typical for water-cooled reactors?",
+    "options": ["About 90 per cent", "About 5 per cent", "About one third"],
+    "answer": 2,
+    "explanation": "Most of the heat is rejected at the condenser.",
+    "track": "pros",
+    "topic": "smr"
+  },
+  {
+    "question": "Against what are real SMR designs licensed?",
+    "options": [
+      "National regulations and IAEA safety standards",
+      "Any public lesson",
+      "Vendor brochures"
+    ],
+    "answer": 0,
+    "explanation": "This lesson is simplified and generic.",
+    "track": "pros",
+    "topic": "smr"
+  }
+]

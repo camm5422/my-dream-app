@@ -3,6 +3,8 @@ import CountryExplorer from "@/components/activities/CountryExplorer";
 import FrequencyMission from "@/components/activities/FrequencyMission";
 import MotorMission from "@/components/activities/MotorMission";
 import WrongPlug from "@/components/activities/WrongPlug";
+import ReactorDiagram from "@/components/activities/ReactorDiagram";
+import Glossary from "@/components/activities/Glossary";
 import type { Zone } from "@/lib/nav";
 
 /**
@@ -19,4 +21,6 @@ export const activities: Record<string, ComponentType<{ track: Zone }> | null> =
   "wrong-plug": WrongPlug,
   "mission-frequency": FrequencyMission,
   "mission-motor": MotorMission,
+  "reactor-diagram": ReactorDiagram,
+  glossary: Glossary,
 };

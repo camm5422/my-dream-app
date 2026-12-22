@@ -232,3 +232,77 @@
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
+
+/* Reactor diagram and glossary (milestone 08). Generic layout, illustrative. */
+.reactor {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.reactor .part {
+  cursor: pointer;
+  outline: none;
+}
+.reactor .part > :first-child {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+.reactor .part-pool > :first-child {
+  fill: #bfe3f2;
+}
+.reactor .part-core > :first-child {
+  fill: #ff9d6b;
+}
+.reactor .part-rods > :first-child {
+  fill: #9aa5b1;
+}
+.reactor .part-sg > :first-child {
+  fill: #f4c542;
+}
+.reactor .part-turbine > :first-child {
+  fill: #7dd3c8;
+}
+.reactor .part-cond > :first-child {
+  fill: #a7c8ff;
+}
+.reactor .part:focus-visible > :first-child,
+.reactor .part[aria-pressed="true"] > :first-child {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.reactor text {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #10222b;
+  pointer-events: none;
+}
+.reactor .note {
+  font-size: 12px;
+  font-weight: 400;
+  fill: var(--muted);
+}
+.reactor .flow {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+.partinfo {
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+.glossary {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.glossary dt {
+  font-weight: 800;
+}
+.glossary dd {
+  margin: 0;
+}

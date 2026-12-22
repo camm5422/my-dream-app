@@ -1,0 +1,50 @@
+{
+  "_help": "Glossary terms. 'kids' is optional: terms without it are left out of the Kids lesson.",
+  "terms": [
+    {
+      "term": "Atom",
+      "kids": "A very tiny building block of everything.",
+      "full": "The smallest unit of an element."
+    },
+    {
+      "term": "Fission",
+      "kids": "Splitting a big atom in two. It lets out heat.",
+      "full": "The splitting of a heavy nucleus, releasing energy and neutrons."
+    },
+    {
+      "term": "Chain reaction",
+      "kids": "One split makes the next split happen, like dominoes.",
+      "full": "Self-sustaining fission, driven by the neutrons the splits release."
+    },
+    {
+      "term": "Control rod",
+      "kids": "A brake for the reactor.",
+      "full": "A neutron-absorbing rod used for reactivity control and shutdown."
+    },
+    {
+      "term": "Coolant",
+      "kids": "Water that carries heat away from the fuel.",
+      "full": "The fluid that removes heat from the core."
+    },
+    {
+      "term": "Turbine",
+      "kids": "A wheel that steam spins.",
+      "full": "A machine that turns the energy in steam into a spinning shaft."
+    },
+    {
+      "term": "Decay heat",
+      "kids": "Heat the fuel keeps making for a while after it is switched off.",
+      "full": "Heat from the radioactive decay of fission products, which continues after shutdown."
+    },
+    {
+      "term": "Passive safety",
+      "kids": "Safety that works by itself, with gravity and no button.",
+      "full": "A safety function that relies on natural forces rather than powered equipment."
+    },
+    {
+      "term": "SMR",
+      "kids": "A small modular reactor, built like blocks in a factory.",
+      "full": "A reactor of small unit size, commonly up to about 300 MW(e), built in modules."
+    }
+  ]
+}

@@ -12,16 +12,16 @@
 - [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
-- [ ] You approve the outline, diagram style and level for each track
+- [x] You approve the outline, diagram style and level for each track
 - [ ] You confirm technical accuracy and that nothing is confidential
 
 ## Phase B: Implementation (after Gate 1)
-- [ ] Write lesson files per track in `demo/content/lessons/`, public sources only
-- [ ] Add final SVG diagrams to `demo/public/` and the interactive diagram component
-- [ ] Add glossary data in `demo/content/data/glossary.json`
+- [x] Write lesson files per track in `demo/content/lessons/`, public sources only
+- [x] Add final SVG diagrams to `demo/public/` and the interactive diagram component
+- [x] Add glossary data in `demo/content/data/glossary.json`
 - [ ] Add "real world" section with cited sources, disclaimer and sources block
-- [ ] Add 5-10 quiz questions per track
-- [ ] Update `demo/STATUS.md`
+- [x] Add 5-10 quiz questions per track
+- [x] Update `demo/STATUS.md`
 
 ## Gate 2: Your confirmation and merge
 - [ ] You review each track's lesson on the preview URL and confirm
