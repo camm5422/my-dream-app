@@ -42,6 +42,7 @@
   details { border:2px dashed var(--muted); border-radius:var(--radius); padding:0 14px; }
   summary { min-height:var(--tap-min); display:flex; align-items:center; font-weight:700; cursor:pointer; }
   details>div { padding-bottom:12px; display:grid; gap:8px; }
+  .qfig { margin:0; display:grid; gap:6px; } .qvis { width:100%; height:auto; border:2px solid var(--border); border-radius:var(--radius); background:var(--bg); color:var(--text); } .qvis text { fill:currentColor; font:13px var(--font-body); }
   .done { color:#1c7a3c; font-weight:700; }
   .sec { font-size:1.25rem; }
 </style>
@@ -69,6 +70,7 @@ const Z = {
   recap:"Volts are the push. Hertz are the swings. An adapter changes only the shape of the plug.",
   q:{q:"What does a plug adapter change?",o:["The push (volts)","The swings (hertz)","Only the shape of the plug"],a:2,
      why:["Not quite. An adapter does not change the push. A converter does that, and only some gadgets can use one.","Not quite. Adapters do not change the swings either.","Yes! An adapter only changes the shape so the plug fits the socket."]},
+  cap:"Picture: an adapter only fits the plug to the socket.",
   step:"Next: find out where your light really comes from."
  },
  students: {
@@ -82,6 +84,7 @@ const Z = {
   recap:"Power is volts times amps. A cycle lasts 1 ÷ hertz. Adapter = shape. Converter = voltage. Some gadgets stay home.",
   q:{q:"A charger label says 100-240 V, 50/60 Hz. You land in a country with 120 V, 60 Hz. What do you need?",o:["A converter","Probably only a plug adapter","Nothing at all, plugs are universal"],a:1,
      why:["Not needed. The label shows the charger already accepts 100-240 V, so it handles the voltage itself.","Right. The label covers 120 V and 60 Hz, so only the plug shape may differ.","Plug shapes differ between countries, so you may still need an adapter."]},
+  cap:"Picture: the label range against the new country.",
   step:"Next: take the Hold the frequency mission and see why 50 or 60 Hz matters to a whole grid."
  },
  pros: {
@@ -95,10 +98,35 @@ const Z = {
   recap:"Frequency and voltage choices are historical and entrenched. Nominal values hide permitted bands. Cross-border products need checks beyond the headline numbers.",
   q:{q:"What does 'nominal voltage' mean?",o:["The exact voltage at every socket","The name of the system voltage, with the actual supply allowed to vary within a band","The highest voltage a grid can carry"],a:1,
      why:["No. Actual voltage varies with load and location.","Yes. It is a label for the system, with the delivered voltage held inside permitted limits.","No. That would be a rating, not the nominal value."]},
+  cap:"Picture: nominal is a name; real supply varies inside a band.",
   step:"Next: Start the big pump, on motor starting, voltage dip and fault level."
  }
 };
 const state={z:"kids",w:"phone",done:{},seen:{},ans:null,mission:{spare:100,droop:5,ran:false,hint:false}};
+
+
+/* Visual for each check question. Text alternatives describe the picture; colour is never the only cue. */
+const VIS={
+kids:()=>`<svg class="qvis" viewBox="0 0 420 150" role="img" aria-label="A flat two-pin plug goes into an adapter. The adapter has a round three-pin front. Both sides are labelled: push 100 volts, swings 50 hertz. The labels are the same on both sides.">
+ <rect x="10" y="40" width="110" height="70" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="65" y="30" text-anchor="middle">Your plug</text><rect x="120" y="60" width="26" height="8" fill="currentColor"/><rect x="120" y="82" width="26" height="8" fill="currentColor"/>
+ <rect x="150" y="30" width="120" height="90" rx="14" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 5"/><text x="210" y="22" text-anchor="middle" font-weight="700">Adapter</text><text x="210" y="80" text-anchor="middle">changes the</text><text x="210" y="98" text-anchor="middle">SHAPE only</text>
+ <rect x="274" y="60" width="26" height="8" fill="currentColor"/><circle cx="288" cy="95" r="7" fill="currentColor"/><rect x="300" y="40" width="110" height="70" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="355" y="30" text-anchor="middle">Wall socket</text>
+ <text x="210" y="142" text-anchor="middle">Push (volts) and swings (hertz): unchanged</text></svg>`,
+students:()=>`<svg class="qvis" viewBox="0 0 420 170" role="img" aria-label="Number line of voltage from 0 to 260 volts. A band from 100 to 240 volts is marked as the charger label range. A marker at 120 volts, the new country, sits inside the band. Below, a second line says 60 hertz is inside the 50 to 60 hertz label.">
+ <text x="10" y="18" font-weight="700">Charger label range vs. the new country</text>
+ <line x1="20" x2="400" y1="80" y2="80" stroke="currentColor" stroke-width="2"/>
+ <rect x="${20+100/260*380}" y="62" width="${140/260*380}" height="36" fill="currentColor" opacity=".18" stroke="currentColor" stroke-dasharray="5 3"/>
+ <text x="${20+170/260*380}" y="58" text-anchor="middle">label: 100-240 V</text>
+ <circle cx="${20+120/260*380}" cy="80" r="8" fill="currentColor"/><text x="${20+120/260*380}" y="122" text-anchor="middle">120 V (new country) ✔ inside</text>
+ <text x="20" y="104">0</text><text x="385" y="104">260 V</text>
+ <text x="10" y="156">Frequency: new country 60 Hz, label says 50/60 Hz ✔ inside</text></svg>`,
+pros:()=>`<svg class="qvis" viewBox="0 0 420 170" role="img" aria-label="Voltage scale with a centre line marked nominal. A shaded band around it is the permitted range. Three dots, actual measured supply at different times and places, all sit inside the band at slightly different values.">
+ <text x="10" y="18" font-weight="700">Nominal value vs. delivered voltage (illustrative)</text>
+ <rect x="30" y="50" width="360" height="70" fill="currentColor" opacity=".15" stroke="currentColor" stroke-dasharray="5 3"/><text x="36" y="46">permitted band (set by national rules or licence)</text>
+ <line x1="30" x2="390" y1="85" y2="85" stroke="currentColor" stroke-width="3"/><text x="394" y="89" font-size="11">nominal</text>
+ <circle cx="90" cy="72" r="7" fill="currentColor"/><circle cx="210" cy="98" r="7" fill="currentColor"/><circle cx="320" cy="78" r="7" fill="currentColor"/>
+ <text x="210" y="150" text-anchor="middle">Dots: actual supply at different times and places</text></svg>`
+};
 
 /* frequency sim, copied from the real mission (made-up town grid) */
 function sim(spare,droop){const F0=50,S=3600,LOAD=650,LOSS=100,G=300;let df=0,gas=0,shed=0,st=0,low=50,black=false;const pts=[];
@@ -146,7 +174,7 @@ function render(){
   <div class="box" style="border-color:#c1651b"><b>Safety</b><p>${c.safety}</p></div>
   ${result}
   <section class="box" aria-labelledby="rc"><h2 id="rc" class="sec">Recap</h2><p>${c.recap}</p></section>
-  <section class="box" aria-labelledby="kc"><h2 id="kc" class="sec">Check yourself</h2><p><b>${q.q}</b></p><div class="fieldset" role="group" aria-label="Answers">${opts}</div>
+  <section class="box" aria-labelledby="kc"><h2 id="kc" class="sec">Check yourself</h2><p><b>${q.q}</b></p><figure class="qfig">${VIS[state.z]()}<figcaption class="small">${c.cap}</figcaption></figure><div class="fieldset" role="group" aria-label="Answers">${opts}</div>
    ${a!==null?`<p class="fb" role="status">${a===q.a?"✔ Correct. ":"✘ Not quite. "}${q.why[a]}</p><div class="row">${a!==q.a?'<button class="btn alt" id="again">Try again</button>':""}</div>`:""}
   </section>
   <section class="box goal" aria-labelledby="nx"><h2 id="nx" class="sec">What next?</h2><p>${c.step}</p><div class="row"><a class="btn" href="#">${c.next} →</a><a class="btn alt" href="#">Back to ${c.zone}</a></div></section>
