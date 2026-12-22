@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 SMR basics lesson</title>
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../../demo/src/styles/components.css">
+  <style>
+    /* ---------- Review controls (page chrome, not part of the site) ---------- */
+    body { background: #e9edf3; color: var(--lc-ink); }
+    .wrap { max-width: 1200px; }
+    .controls { position: sticky; top: 0; z-index: 30; background: #e9edf3; padding: 8px 0; display: grid; gap: 8px; border-bottom: 1px solid #b9c2d3; }
+    .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctl-row b { font-size: var(--text-sm); min-width: 56px; }
+    .ctl-row button { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--lc-teal-deep); border-radius: 14px; background: #fff; color: var(--lc-teal-deep); font: inherit; font-weight: 700; cursor: pointer; }
+    .ctl-row button[aria-pressed="true"] { background: var(--lc-teal-deep); color: #fff; }
+    #out { margin: 16px 0 40px; }
+    #out.phone .stage { max-width: 390px; margin-inline: auto; }
+
+    /* ---------- Stage: one themed copy of a site page ---------- */
+    .stage { container-type: inline-size; container-name: stage; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--base-size); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(16, 34, 43, .25); }
+    .stage h1, .stage h2, .stage h3 { font-family: var(--font-head); font-weight: var(--head-weight); margin: 0; line-height: 1.2; }
+    .stage p { margin: 0; }
+    .stage a { color: var(--accent); }
+    .x-header { background: var(--card); border-bottom: 4px solid var(--accent2); padding: 8px 16px; display: flex; align-items: center; gap: 10px; min-height: 64px; font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; }
+    .x-header img { width: 40px; height: 40px; }
+    .x-footer { background: var(--card); border-top: 1px solid var(--muted); padding: 20px 16px; font-size: var(--text-sm); color: var(--muted); }
+    .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 16px 40px; max-width: 760px; margin: 0 auto; }
+    @container stage (min-width: 700px) { .pg { padding: 32px 32px 56px; } }
+    .pg h1 { font-size: var(--text-hero); }
+    .pg h2 { font-size: var(--text-xl); margin-top: 8px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: var(--text-sm); }
+    .draft-tag { border: 2px dashed #b78a00; background: #fff3b0; color: #5a4300; border-radius: 6px; padding: 2px 8px; font-weight: 800; font-size: .75rem; }
+
+    /* ---------- Activities ---------- */
+    .activity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .activity h3 { font-size: var(--text-lg); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: var(--tap-min); padding: 0 14px; border: 2px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .statbox { border: 2px solid var(--muted); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 2px; }
+    .statbox b { font-family: var(--font-head); font-size: 2rem; line-height: 1.1; }
+    .statbox span { font-size: var(--text-sm); color: var(--muted); }
+    .sockets { display: flex; flex-wrap: wrap; gap: 12px; }
+    .sockets figure { margin: 0; text-align: center; font-size: var(--text-sm); font-weight: 700; }
+    .sockets svg { width: 72px; height: 72px; display: block; }
+    .wave { width: 100%; height: auto; border: 2px solid var(--muted); border-radius: var(--radius); }
+    .small { font-size: var(--text-sm); color: var(--muted); }
+    .field { display: grid; gap: 4px; font-weight: 700; }
+    .field select { width: 100%; min-height: var(--tap-min); padding: 8px 12px; border: 2px solid var(--muted); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; }
+    .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .checks li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+    .mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--info); color: var(--info); font-weight: 800; }
+    .mark.warn { border-color: var(--warn); color: var(--warn); }
+    .mark.danger { border-color: var(--danger); color: var(--danger); }
+
+    /* ---------- Review-only panel ---------- */
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(16, 34, 43, .15); }
+    .panel h2 { font-family: var(--font-head); margin-top: 8px; }
+    .panel li { margin-bottom: 8px; }
+    .diagram { width: 100%; height: auto; display: block; }
+    .part { cursor: pointer; }
+    .part rect, .part circle, .part path.fill { stroke: var(--text); stroke-width: 2.5; }
+    .part:focus { outline: none; }
+    .part:focus-visible rect, .part[aria-pressed="true"] rect, .part[aria-pressed="true"] circle { stroke: var(--accent); stroke-width: 5; }
+    .partinfo { border: 2px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; background: var(--card); }
+    .glossary { display: grid; gap: 8px; margin: 0; }
+    .glossary dt { font-weight: 800; }
+    .glossary dd { margin: 0 0 6px; }
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(16, 34, 43, .15); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Milestone 08 mockup</p>
+    <h1>SMR basics: how a small reactor makes electricity</h1>
+    <p class="mock-note">Draft wording and a generic, made-up reactor layout. It is not any vendor's design. Tap the parts of the diagram, switch zone, then read "For you to decide".</p>
+    <section class="controls" aria-label="Review controls">
+      <div class="ctl-row" role="group" aria-label="Page"><b>Page</b>
+        <button data-page="lesson">Whole lesson</button><button data-page="outline">Outline</button><button data-page="decide">For you to decide</button></div>
+      <div class="ctl-row" role="group" aria-label="Zone"><b>Zone</b>
+        <button data-track="kids">Kids</button><button data-track="students">Students</button><button data-track="pros">Pros</button></div>
+      <div class="ctl-row" role="group" aria-label="Width"><b>View</b>
+        <button data-width="phone">Phone</button><button data-width="desktop">Desktop</button><button data-width="projector">Projector</button></div>
+    </section>
+    <div id="out"></div>
+  </main>
+<script>
+/* Generic layout: vessel (core + rods) -> steam generator -> turbine/generator -> condenser; passive cooling pool around the vessel. */
+const PARTS = {
+  core:   { name: "Reactor core", kids: "A tiny, very hot furnace. Special fuel splits apart and makes heat, with no flames and no smoke.",
+            students: "Fuel pellets in sealed rods. Splitting uranium atoms (fission) releases heat. Water flows past the rods and carries it away.",
+            pros: "Low-enriched uranium oxide fuel in zirconium-alloy cladding. Fission heat is removed by primary coolant; core power follows reactivity, which is set by rods, coolant temperature and fuel temperature feedback." },
+  rods:   { name: "Control rods", kids: "Cori's brakes. Slide them in and the furnace slows down. Slide them all the way in and it stops.",
+            students: "Rods that soak up neutrons. Pushing them into the core slows the chain reaction; pulling them out speeds it up. Dropping them all in shuts the reactor down.",
+            pros: "Neutron-absorbing rods give reactivity control and shutdown. In many designs they insert by gravity or spring on loss of power. Other designs add dissolved boron or burnable absorbers." },
+  sg:     { name: "Steam generator", kids: "A kettle for a giant. Hot water from the core heats a second lot of water, which turns into steam.",
+            students: "Heat passes through tube walls from the hot primary water to separate secondary water, which boils. The two loops never mix, so the water near the core stays inside.",
+            pros: "Heat-transfer boundary between primary and secondary loops. Keeping them separate holds radioactive primary coolant inside the containment. Some SMRs integrate the steam generator inside the vessel." },
+  turbine:{ name: "Turbine and generator", kids: "Steam spins a big wheel, like wind turning a pinwheel. The spinning makes electricity.",
+            students: "Steam expands through turbine blades and spins a shaft. The shaft turns a generator, where magnets moving past coils make the current. The grid's 50 or 60 Hz comes from this spin speed.",
+            pros: "Steam turbine coupled to a synchronous generator. Shaft speed is locked to grid frequency, so the plant adds rotating inertia and can support frequency control." },
+  cond:   { name: "Condenser", kids: "A cooler that turns steam back into water so it can go round again.",
+            students: "Steam leaving the turbine is cooled back into water, using a river, sea or cooling tower. The water is pumped back to the steam generator to be reheated.",
+            pros: "Rejects the cycle's waste heat to the ultimate heat sink. A thermal cycle efficiency around a third is typical for water-cooled reactors, so most heat is rejected." },
+  pool:   { name: "Safety water pool", kids: "A giant bath that keeps the furnace cool all by itself. No one has to press a button.",
+            students: "Many SMR designs put the reactor in or beside a large water pool. If power is lost, natural forces such as gravity and heat rising move heat into the water. No pumps or people are needed. This is called passive safety.",
+            pros: "Passive decay-heat removal relies on natural circulation, gravity and stored inventory rather than powered equipment. Designs differ, and grace periods before action is needed are design-specific. Generic description only." }
+};
+const ORDER = Object.keys(PARTS);
+
+const LESSONS = {
+  kids: { ages: "8-11", minutes: 7, title: "Meet the little reactor",
+    intro: "Cori the hard-hatted reactor dome is going to show you how a tiny power station works.",
+    sections: [
+      ["Heat from tiny things", "Everything is made of atoms. In a reactor, special fuel atoms split apart. Each split gives out a little heat. Billions of splits give lots of heat. We call it <strong>fission</strong>."],
+      ["Heat to steam to light", "Heat boils water into steam. Steam spins a wheel called a <strong>turbine</strong>. The wheel spins a <strong>generator</strong>, and the generator makes electricity for lights, phones and schools."],
+      ["Why small?", "<strong>SMR</strong> means Small Modular Reactor. Small, so it can be built in a factory. Modular, like building blocks: you can add another block when you need more power."]],
+    box: ["", "Cori says", "Reactors are built with many safety layers. Only trained engineers ever go near the fuel."],
+    quizHint: "5 picture questions: put the steps in order, then match each part to its job.",
+    end: "Fuel makes heat, heat makes steam, steam spins a wheel, the wheel makes electricity." },
+  students: { ages: "12-15", minutes: 12, title: "Inside a small modular reactor",
+    intro: "Your mission: follow the energy from a uranium atom to your phone charger.",
+    sections: [
+      ["Fission and the chain reaction", "A neutron hits a uranium-235 atom. It splits, releases heat and 2-3 more neutrons, which split other atoms. If each split causes one more split on average, the reaction holds steady. This is the <strong>chain reaction</strong>."],
+      ["Heat to steam to electricity", "Primary water carries heat from the core to a steam generator. Separate secondary water boils into steam, spins a turbine, and a generator makes about 50 MW or more per module in many designs. The condenser turns steam back to water."],
+      ["Controlling it", "Control rods absorb neutrons. In reactor-power terms, in = slower, out = faster. All rods in = shutdown. Even after shutdown the fuel still gives off <strong>decay heat</strong>, which must keep being removed."],
+      ["Why small and modular?", "Smaller output (commonly up to about 300 MW electric per module in the IAEA definition) means factory building, shorter construction and the ability to add modules. Smaller plants can suit smaller grids, which links back to the grids lesson."]],
+    box: ["", "Tip", "Passive safety means safety that works with natural forces such as gravity, not pumps or people."],
+    quizHint: "8 questions, with a drag-the-steps ordering round.",
+    end: "Many SMR designs aim to need fewer active systems to stay safe. Check each design's own public description before saying so." },
+  pros: { ages: "16+", minutes: 18, title: "SMR fundamentals: plant, safety and system role",
+    intro: "A generic, vendor-neutral view of how water-cooled SMRs convert fission heat, stay safe and fit on a grid.",
+    sections: [
+      ["Reactor physics in brief", "Criticality is held by balancing neutron production against absorption and leakage. Negative temperature and void coefficients give inherent self-limiting behaviour. Delayed neutrons make control practical."],
+      ["Plant cycle", "Primary loop, steam generator, Rankine cycle, condenser. Many SMRs use integral layouts with the steam generator inside the vessel, removing large external piping and with it some accident types."],
+      ["Defence in depth and passive safety", "Fundamental safety functions: control reactivity, remove heat, confine radioactive material. Designs aim to lean on passive, natural-force systems for decay heat removal. The claimed benefit must be shown by safety analysis, not assumed."],
+      ["Role on the grid", "Modular unit sizes suit smaller grids, replacing retiring plants on existing sites, and process heat. Load following capability and low inertia contribution compared with large plants are design and regulatory questions."]],
+    box: ["warn", "Careful", "Simplified and generic. Real designs are licensed against national regulations and IAEA safety standards."],
+    quizHint: "8 questions on safety functions, coefficients and system role.",
+    end: "Next steps: simulator (milestone 09), then I&C and standards (14 and 15)." }
+};
+const GLOSSARY = [
+  ["Atom", "A very tiny building block of everything.", "Smallest unit of an element."],
+  ["Fission", "Splitting a big atom in two. It lets out heat.", "Nuclear splitting of a heavy nucleus, releasing energy and neutrons."],
+  ["Chain reaction", "One split makes the next split happen, like dominoes.", "Self-sustaining fission driven by released neutrons."],
+  ["Control rod", "A brake for the reactor.", "Neutron-absorbing rod for reactivity control and shutdown."],
+  ["Coolant", "Water that carries heat away from the fuel.", "Fluid removing heat from the core."],
+  ["Turbine", "A wheel that steam spins.", "Machine turning steam energy into shaft rotation."],
+  ["Decay heat", "Heat the fuel keeps making for a while after it is switched off.", "Heat from radioactive decay of fission products after shutdown."],
+  ["Passive safety", "Safety that works by itself, with gravity and no button.", "Safety function relying on natural forces, not powered equipment."],
+  ["SMR", "A small modular reactor, built like blocks in a factory.", "Reactor of small unit size, commonly up to about 300 MW(e), built in modules."]
+];
+
+const state = { page: "lesson", track: "students", width: "phone", part: "core" };
+const icon = '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>';
+const callout = (cls, title, text) => `<div class="callout ${cls}">${icon}<strong>${title}</strong><p>${text}</p></div>`;
+const notice = `<div class="notice" role="note">${icon}<span>Educational, not for design. Simplified and illustrative, using public sources only. Generic layout, not any vendor's design.</span></div>`;
+
+function diagram() {
+  const on = k => state.part === k ? "true" : "false";
+  const P = (k, inner, label) => `<g class="part" tabindex="0" role="button" data-part="${k}" aria-pressed="${on(k)}" aria-label="${PARTS[k].name}">${inner}${label}</g>`;
+  const t = (x, y, s) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" pointer-events="none">${s}</text>`;
+  return `<svg class="diagram" viewBox="0 0 360 330" role="group" aria-label="Generic small modular reactor, simplified. Tap a part.">
+    ${P("pool", '<rect x="8" y="30" width="150" height="230" rx="14" fill="#bfe3f2"/>', t(83, 252, "Pool"))}
+    ${P("core", '<rect x="40" y="110" width="86" height="100" rx="12" fill="#ff9d6b"/>', t(83, 168, "Core"))}
+    ${P("rods", '<rect x="62" y="48" width="42" height="52" rx="6" fill="#9aa5b1"/>', t(83, 79, "Rods"))}
+    ${P("sg", '<rect x="190" y="110" width="70" height="100" rx="12" fill="#f4c542"/>', t(225, 165, "Steam"))}
+    ${P("turbine", '<rect x="196" y="30" width="148" height="56" rx="12" fill="#7dd3c8"/>', t(270, 63, "Turbine + generator"))}
+    ${P("cond", '<rect x="270" y="230" width="76" height="60" rx="12" fill="#a7c8ff"/>', t(308, 265, "Cooler"))}
+    <path d="M126 150 H190 M126 190 H190 M225 110 V86 M300 86 V110 L300 230 M270 262 H225 V210" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-dasharray="5 4" pointer-events="none"/>
+    <text x="265" y="310" text-anchor="middle" font-size="12" fill="var(--muted)">Dashed lines: heat and water flow. Illustrative.</text>
+  </svg>`;
+}
+function partInfo() {
+  const p = PARTS[state.part];
+  return `<div class="partinfo" aria-live="polite"><strong>${p.name}</strong><p>${p[state.track]}</p>
+    <div class="chips" role="group" aria-label="Parts">${ORDER.map(k => `<button class="chip" data-part="${k}" aria-pressed="${k === state.part}">${PARTS[k].name}</button>`).join("")}</div></div>`;
+}
+function glossaryBlock() {
+  const kids = state.track === "kids", i = kids ? 1 : 2;
+  return `<h2>Glossary</h2><dl class="glossary">${GLOSSARY.filter(g => !kids || g.length > 2).map(g => `<dt>${g[0]}</dt><dd>${g[i]}</dd>`).join("")}</dl>`;
+}
+function frame(inner) {
+  const view = state.width === "projector" ? ' data-view="projector"' : "";
+  return `<div class="stage" data-track="${state.track}"${view}>
+    <header class="x-header"><img src="../../demo/public/brand/logo-mark.svg" alt="">Littlecore</header>
+    <div class="pg">${inner}</div>
+    <footer class="x-footer">Educational, not for design. About · Sources · Privacy · Terms · Disclaimer</footer></div>`;
+}
+function lesson() {
+  const l = LESSONS[state.track];
+  return frame(`<span class="label">Lesson · ages ${l.ages} · ${l.minutes} min</span>
+    <h1>${l.title}</h1>
+    <div class="meta"><span class="draft-tag">Draft wording</span><span>Not yet reviewed</span></div>
+    ${notice}<p>${l.intro}</p>
+    ${l.sections.map(s => `<h2>${s[0]}</h2><p>${s[1]}</p>`).join("")}
+    <section class="activity" aria-label="Reactor diagram"><h3>Tap a part</h3>${diagram()}${partInfo()}</section>
+    ${callout(...l.box)}
+    <h2>Real world</h2>
+    <p>Real SMR designs differ a lot. For facts and statistics see the IAEA's <em>Advances in SMR Developments 2024</em> and the IAEA PRIS database, both listed on the Sources page.</p>
+    ${glossaryBlock()}
+    <h2>Quiz</h2><p class="small">${l.quizHint} (Built in milestone 10.)</p>
+    <h2>${state.track === "kids" ? "What did you find out?" : "Remember"}</h2><p>${l.end}</p>`);
+}
+function outline() {
+  return `<section class="panel"><h2>Outline per zone</h2><table style="border-collapse:collapse;width:100%"><tr><th align="left">Topic</th><th align="left">Kids 8-11</th><th align="left">Students 12-15</th><th align="left">Pros 16+</th></tr>
+  ${[["Fission","Atoms splitting give heat","Chain reaction, U-235, neutrons","Criticality, coefficients, delayed neutrons"],
+  ["Heat to power","Heat, steam, wheel","Primary and secondary loops, turbine","Rankine cycle, integral layouts"],
+  ["Control","Cori's brakes","Control rods, decay heat","Reactivity control, shutdown margin"],
+  ["Safety","Safety bath, many layers","Passive safety","Defence in depth, safety functions"],
+  ["Small and modular","Building blocks","Factory build, up to about 300 MW(e)","Grid role, siting, process heat"]]
+  .map(r => `<tr>${r.map(c => `<td style="padding:6px;border-top:1px solid #ccd">${c}</td>`).join("")}</tr>`).join("")}</table></section>`;
+}
+function decide() {
+  return `<section class="panel"><h2>What to approve</h2><ol>
+    <li><strong>The diagram:</strong> one generic layout (core, rods, steam generator, turbine, cooler, safety pool). Is it simple enough and generic enough?</li>
+    <li><strong>The wording and level</strong> for each zone, including the numbers (about 300 MW(e), 50 MW).</li>
+    <li><strong>The glossary:</strong> kid versions for 7 of 9 terms.</li></ol>
+    <h2>Questions</h2><ul>
+    <li>Pros zone mentions integral vessels and passive systems in general terms only. Anything you would remove to stay clear of employer or export-control material?</li>
+    <li>How strongly should the lesson say SMRs are safer? The draft says "aim to", with analysis needed to show it.</li>
+    <li>Should the lesson mention waste and fuel? Not yet drafted.</li>
+    <li>Radiation is not covered yet. Keep it for a separate lesson?</li></ul>
+    <h2>Accuracy</h2><p>All figures here are draft and unchecked. In Phase B each gets a public source (IAEA first) and a checked date.</p></section>`;
+}
+const PAGES = { lesson, outline, decide };
+function render() {
+  const out = document.getElementById("out");
+  out.className = state.width;
+  out.innerHTML = PAGES[state.page]();
+  document.querySelectorAll(".controls button").forEach(b => {
+    const [key, value] = Object.entries(b.dataset)[0];
+    b.setAttribute("aria-pressed", state[key] === value);
+  });
+  history.replaceState(null, "", `#${state.page}-${state.track}-${state.width}`);
+}
+function pick(el) {
+  Object.assign(state, el.dataset); render();
+  const [key, value] = Object.entries(el.dataset)[0];
+  document.querySelector(`[data-${key}="${value}"]`)?.focus({ preventScroll: true });
+}
+document.addEventListener("click", e => { const el = e.target.closest("[data-page],[data-track],[data-width],[data-part]"); if (el) pick(el); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("g[data-part]")) { e.preventDefault(); pick(e.target); } });
+const [page, track, width] = location.hash.slice(1).split("-");
+if (PAGES[page]) Object.assign(state, { page, track: track || "students", width: width || "phone" });
+render();
+</script>
+</body>
+</html>

@@ -5,11 +5,11 @@
 **Goal:** A tiered lesson explaining what an SMR is and how it makes electricity safely.
 
 ## Phase A: Mockup
-- [ ] Create branch `milestone/08-smr-basics-lesson` from `main`
-- [ ] Outline the lesson per track: fission basics, heat to steam to electricity, coolant, control, passive safety, why "small" and "modular"
-- [ ] Build an HTML mockup with a clickable generic SMR diagram (SVG, not vendor specific) and tap-to-reveal part descriptions
-- [ ] Mock the glossary with kid-friendly definitions
-- [ ] Link from `mockups/index.html`, commit and push
+- [x] Create branch `milestone/08-smr-basics-lesson` from `main`
+- [x] Outline the lesson per track: fission basics, heat to steam to electricity, coolant, control, passive safety, why "small" and "modular"
+- [x] Build an HTML mockup with a clickable generic SMR diagram (SVG, not vendor specific) and tap-to-reveal part descriptions
+- [x] Mock the glossary with kid-friendly definitions
+- [x] Link from `mockups/index.html`, commit and push
 
 ## Gate 1: Your review of the mockup
 - [ ] You approve the outline, diagram style and level for each track
